@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { ROLL } from "./roll";
 
-/** Tempo para a folha entrar e as pessoas se sentarem (ver `hero.css`). */
-const INTRO_MS = 1900;
-const TURN_MS = 2300;
+/** Tempo para se ler o título antes do primeiro nome. */
+const INTRO_MS = 700;
+const TURN_MS = 3200;
 
 /**
  * Faz a chamada uma vez, quando o ecrã está à vista, e pára na última pessoa.
@@ -33,7 +33,6 @@ export function useRollCall(stage: RefObject<HTMLElement | null>) {
     const element = stage.current;
     if (!element) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mountedAt = performance.now();
 
     function turn(index: number) {
       answer(index);
@@ -48,8 +47,7 @@ export function useRollCall(stage: RefObject<HTMLElement | null>) {
         observer.disconnect();
         if (timer.current !== undefined) return;
         if (still) return setPresent(new Set(ROLL.keys()));
-        const wait = Math.max(200, INTRO_MS - (performance.now() - mountedAt));
-        timer.current = window.setTimeout(() => turn(0), wait);
+        timer.current = window.setTimeout(() => turn(0), INTRO_MS);
       },
       { threshold: 0.45 }
     );

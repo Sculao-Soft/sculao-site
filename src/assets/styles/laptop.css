@@ -1,0 +1,238 @@
+/* ==========================================================================
+   O computador do hero e as folhas soltas à volta dele.
+   As medidas são em `cqw`: tudo cresce com a largura de `.hero-stage`.
+   ========================================================================== */
+
+.hero-stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-top: 15%;
+}
+
+/* ---------- Computador ---------- */
+
+.laptop {
+  position: relative;
+  width: 90cqw;
+  margin-inline: auto;
+}
+
+.laptop-lid {
+  position: relative;
+  padding: 1.5cqw 1.4cqw 1.7cqw;
+  border-radius: 2.4cqw 2.4cqw 0 0;
+  background: #1b1a20;
+  box-shadow:
+    inset 0 0 0 0.22cqw #57565e,
+    inset 0 0 0 0.5cqw #0c0b0f;
+}
+
+/* A câmara. */
+.laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 0.62cqw;
+  left: 50%;
+  width: 0.5cqw;
+  height: 0.5cqw;
+  border-radius: 50%;
+  background: #3b3a44;
+  translate: -50% 0;
+}
+
+.laptop-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.7cqw;
+  background: #fff;
+}
+
+.laptop-screen img {
+  width: 100%;
+  height: auto;
+}
+
+.laptop-screen svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.laptop-screen svg[data-view="wide"] {
+  display: none;
+}
+
+/* A mesa do teclado, vista de frente. */
+.laptop-base {
+  position: relative;
+  width: 100cqw;
+  height: 2.5cqw;
+  margin-left: -5cqw;
+  border-radius: 0.3cqw 0.3cqw 2.2cqw 2.2cqw;
+  background:
+    linear-gradient(90deg, #8d8c94, transparent 3%, transparent 97%, #8d8c94),
+    linear-gradient(#f4f3f6, #d3d2d8 42%, #a5a4ac);
+  box-shadow:
+    0 2.4cqw 3.4cqw -1cqw rgb(60 34 4 / 0.38),
+    0 0.6cqw 1cqw -0.2cqw rgb(60 34 4 / 0.3);
+}
+
+.laptop-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 15cqw;
+  height: 1cqw;
+  border-radius: 0 0 1cqw 1cqw;
+  background: linear-gradient(#b3b2ba, #cccbd1);
+  translate: -50% 0;
+}
+
+/* ---------- Quem responde à chamada ---------- */
+
+.hero-student {
+  position: absolute;
+  top: 0;
+  right: 9cqw;
+  width: 24cqw;
+}
+
+.hero-student img {
+  width: 100%;
+  height: auto;
+  border-top-left-radius: 52%;
+}
+
+.hero-answer {
+  position: absolute;
+  top: 22%;
+  right: 92%;
+  padding: 0.4em 0.8em 0.46em;
+  border-radius: 0.85em 0.85em 0.15em 0.85em;
+  background: var(--sc-ink-primary);
+  color: #fff;
+  font-size: clamp(0.875rem, 2.6cqw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* ---------- Folhas soltas ---------- */
+
+.hero-float {
+  position: absolute;
+  z-index: 1;
+}
+
+.hero-float-report {
+  display: none;
+}
+
+.hero-float-invoice {
+  bottom: -6rem;
+  left: -0.25rem;
+}
+
+.paper-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 0.75rem;
+  padding: 0.75rem 1.125rem 0.75rem 0.75rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(21 20 25 / 0.05),
+    0 1.25rem 2.25rem -0.75rem rgb(60 34 4 / 0.4);
+  color: var(--sc-ink-secondary);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  rotate: 4deg;
+}
+
+.paper-card strong {
+  display: block;
+  color: var(--sc-ink-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.paper-card-icon {
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 0.75rem 0.75rem 0.75rem 50%;
+  color: var(--sc-ink-primary);
+}
+
+.paper-card-main {
+  rotate: -3deg;
+}
+
+.paper-card-status {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  padding-top: 0.625rem;
+  border-top: 1.5px dashed var(--sc-border-default);
+  color: var(--sc-ink-primary);
+  font-weight: 600;
+}
+
+.paper-card-status svg {
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--sc-brand);
+}
+
+@media (min-width: 40rem) {
+  .laptop-screen svg[data-view="wide"] {
+    display: block;
+  }
+
+  .laptop-screen svg[data-view="narrow"] {
+    display: none;
+  }
+
+  .hero-float-report {
+    display: block;
+    top: 9%;
+    left: 2%;
+  }
+
+  .hero-float-invoice {
+    bottom: -3.25rem;
+    left: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero-stage {
+    width: min(100%, (100svh - 17rem) * 1.4);
+    min-width: 27rem;
+    max-width: 52rem;
+  }
+
+  /* A factura passa por cima do rasgão. */
+  .hero-float-invoice {
+    bottom: -3.5rem;
+    left: -2.5rem;
+  }
+
+  .hero-float-report {
+    left: -0.5rem;
+  }
+}

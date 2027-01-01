@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { site } from "@/config/site";
 import "@/assets/styles/globals.css";
@@ -36,10 +38,25 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.lang} className={`${inter.variable} antialiased`}>
+    <html
+      lang={site.lang}
+      className={`${inter.variable} antialiased`}
+      data-scroll-behavior="smooth"
+    >
       <body className="relative flex min-h-dvh flex-col font-sans">
-        {children}
-        <SiteFooter />
+        {/* Sem JavaScript, o que entra com animação tem de estar à vista. */}
+        <noscript>
+          <style>
+            {
+              "[data-reveal]{opacity:1!important;transform:none!important}.cta-ball{visibility:visible!important}"
+            }
+          </style>
+        </noscript>
+        <MotionProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </MotionProvider>
         <StructuredData />
       </body>
     </html>

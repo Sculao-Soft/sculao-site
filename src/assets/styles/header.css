@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Cabeçalho: uma folha branca que fica à frente da página.
+   O hero sobe para trás dela (`--header-space`).
+   ========================================================================== */
+
+:root {
+  --header-top: 0.75rem;
+  --header-height: 4rem;
+  --header-space: calc(var(--header-top) + var(--header-height));
+}
+
+/* As secções já trazem espaço em cima: a folha tapa só esse espaço. */
+html {
+  scroll-padding-top: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: var(--header-top);
+  z-index: 40;
+  margin: var(--header-top) calc(var(--page-gutter) - 0.75rem) 0;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(21 20 25 / 0.06),
+    0 0.75rem 2rem -0.75rem rgb(90 46 0 / 0.35);
+}
+
+.site-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--header-height);
+  padding-inline: 0.75rem 0.625rem;
+  border-radius: inherit;
+  background: inherit;
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--sc-ink-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav [aria-current] {
+  color: var(--sc-ink-primary);
+}
+
+.site-nav svg {
+  position: absolute;
+  bottom: 0.25rem;
+  left: -3%;
+  width: 106%;
+  height: 0.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--sc-brand);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  clip-path: inset(-4px 104% -4px -4px);
+  transition: clip-path 0.4s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.site-nav path {
+  vector-effect: non-scaling-stroke;
+}
+
+.site-nav a:hover svg,
+.site-nav [aria-current] svg {
+  clip-path: inset(-4px);
+}
+
+.site-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  color: var(--sc-ink-primary);
+  cursor: pointer;
+}
+
+/* Abre por cima da página, sem a empurrar. */
+.site-menu {
+  position: absolute;
+  top: calc(100% - 1rem);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 0 0 1.125rem 1.125rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 2rem -0.75rem rgb(90 46 0 / 0.35);
+}
+
+.site-menu nav {
+  padding: 1rem 0.75rem 0.5rem;
+}
+
+.site-menu nav a {
+  display: flex;
+  align-items: center;
+  min-height: 3.375rem;
+  border-top: 1px solid var(--sc-border-chrome);
+  color: var(--sc-ink-primary);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.site-menu p {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.25rem 0.75rem 0.75rem;
+}
+
+.site-menu p a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+@media (min-width: 64rem) {
+  .site-nav {
+    display: flex;
+    gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  }
+
+  .site-toggle,
+  .site-menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    animation: header-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes header-in {
+  from {
+    transform: translateY(-6rem);
+  }
+}

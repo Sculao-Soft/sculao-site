@@ -1,17 +1,4 @@
-/** O símbolo no lugar do «o», como no 2027. Cada ponto é um nome da chamada. */
-function BallLetter() {
-  return (
-    <svg className="hero-ball" viewBox="0 0 30 30">
-      <circle cx="15" cy="15" r="15" fill="#fff" />
-      <g className="hero-dots">
-        <circle cx="15" cy="9.2" r="2.65" />
-        <circle cx="9.2" cy="15" r="2.65" />
-        <circle cx="20.8" cy="15" r="2.65" />
-        <circle cx="15" cy="20.8" r="2.65" />
-      </g>
-    </svg>
-  );
-}
+import { BallLetter } from "@/components/brand/BallLetter";
 
 export function HeroHeadline() {
   return (
@@ -20,11 +7,10 @@ export function HeroHeadline() {
       <span aria-hidden="true">
         <span className="hero-line">
           <span className="hero-before">A esc</span>
-          <BallLetter />
+          <BallLetter className="hero-ball" />
           <span className="hero-after">la</span>
         </span>
-        <span className="hero-line hero-second">
-          <span className="hero-echo">toda,</span>
+        <span className="hero-line">
           <span className="hero-echo">toda,</span>
           <span className="hero-rise">
             <span>toda,</span>

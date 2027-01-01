@@ -1,5 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent, type RefObject } from "react";
-import { Pencil } from "./Pencil";
+import { PencilShape } from "./Pencil";
 import { ROLL } from "./roll";
 
 interface RollStageProps {
@@ -55,13 +55,13 @@ export function RollStage({
   }
 
   return (
-    <div ref={stageRef} className="hero-stage">
+    <div ref={stageRef} className="roll-stage">
       {/* Atalho para quem usa o rato: os botões da lista fazem o mesmo. */}
-      <div className="hero-people" aria-hidden="true">
+      <div className="roll-people" aria-hidden="true">
         {ROLL.map(({ id, photo, corner, answer }, index) => (
           <div
             key={id}
-            className="hero-person"
+            className="roll-person"
             data-up={started && index === active}
             onClick={() => onCall(index)}
           >
@@ -70,25 +70,19 @@ export function RollStage({
               src={photo.src}
               width={photo.width}
               height={photo.height}
+              loading="lazy"
               alt=""
               data-corner={corner}
             />
-            <span className="hero-answer">{answer}</span>
+            <span className="roll-answer">{answer}</span>
           </div>
         ))}
       </div>
 
-      <div className="hero-monitor">
-        <div className="hero-screen">
+      <div className="roll-monitor">
+        <div className="roll-screen">
           {ROLL.map(({ id, screen }, index) => (
-            <div
-              key={id}
-              id={`ecra-${id}`}
-              role="tabpanel"
-              aria-labelledby={`chamada-${id}`}
-              aria-hidden={index !== active}
-              data-active={index === active}
-            >
+            <div key={id} aria-hidden={index !== active} data-active={index === active}>
               <picture>
                 <source media="(min-width: 640px)" srcSet={screen.wide.src} />
                 <img
@@ -96,20 +90,20 @@ export function RollStage({
                   width={screen.narrow.width}
                   height={screen.narrow.height}
                   alt={screen.alt}
-                  fetchPriority={index === 0 ? "high" : "low"}
+                  loading="lazy"
                 />
               </picture>
             </div>
           ))}
         </div>
-        <div className="hero-stand" />
+        <div className="roll-stand" />
       </div>
 
       <div
         ref={listRef}
         role="tablist"
         aria-label="O que o Sculão organiza"
-        className="hero-roll"
+        className="roll-list"
         onKeyDown={onKeyDown}
       >
         {ROLL.map(({ id, name }, index) => (
@@ -118,13 +112,13 @@ export function RollStage({
             type="button"
             role="tab"
             id={`chamada-${id}`}
-            aria-controls={`ecra-${id}`}
+            aria-controls={`trabalho-${id}`}
             aria-selected={index === active}
             tabIndex={index === active ? 0 : -1}
             data-present={present.has(index)}
             onClick={() => onCall(index)}
           >
-            <span aria-hidden="true" className="hero-number">
+            <span aria-hidden="true" className="roll-number">
               {index + 1}
             </span>
             {name}
@@ -133,8 +127,10 @@ export function RollStage({
             </svg>
           </button>
         ))}
-        <div ref={pencilRef} className="hero-pencil">
-          <Pencil key={active} />
+        <div ref={pencilRef} className="roll-pencil">
+          <svg key={active} className="roll-pencil-art" viewBox="0 0 406 62" aria-hidden="true">
+            <PencilShape />
+          </svg>
         </div>
       </div>
     </div>

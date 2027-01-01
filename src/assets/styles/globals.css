@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./torn-paper.css";
+@import "./header.css";
 @import "./hero.css";
+@import "./laptop.css";
+@import "./roll.css";
+@import "./sections.css";
 
 /* ==========================================================================
    SCULÃO — Site público
@@ -30,8 +34,8 @@
   --sc-ink-secondary: #575759;
   --sc-ink-inverse: #ffffff;
 
-  /* Margem lateral das páginas */
-  --page-gutter: clamp(1.25rem, 5vw, 7.5rem);
+  /* Margem lateral das páginas; em ecrãs muito largos, o conteúdo fica ao centro */
+  --page-gutter: max(clamp(1.25rem, 5vw, 4.5rem), (100vw - 84rem) / 2);
 
   /* Linhas */
   --sc-border-chrome: #e4e4e4;
@@ -79,6 +83,12 @@
   html {
     background-color: var(--sc-bg-canvas);
     color: var(--sc-ink-body);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   h1,

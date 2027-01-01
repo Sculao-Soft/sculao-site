@@ -17,6 +17,8 @@ export interface RollEntry {
   name: string;
   /** O que a pessoa responde quando é chamada. */
   answer: string;
+  /** O que o sistema faz por ela. */
+  work: { title: string; text: string; points: readonly string[] };
   photo: StaticImageData;
   /** Canto redondo da peça do mosaico de onde vem a fotografia. */
   corner: "left" | "right";
@@ -29,6 +31,15 @@ export const ROLL: readonly RollEntry[] = [
     id: "alunos",
     name: "Alunos",
     answer: "Presente!",
+    work: {
+      title: "Uma ficha por aluno",
+      text: "Dados, encarregados, fotografia e percurso no mesmo sítio, desde a matrícula até à saída.",
+      points: [
+        "Matrículas, confirmações e transferências",
+        "Pesquisa pelo nome ou pelo número",
+        "Listas de turma em PDF ou Word",
+      ],
+    },
     photo: aluna,
     corner: "left",
     screen: {
@@ -41,6 +52,15 @@ export const ROLL: readonly RollEntry[] = [
     id: "professores",
     name: "Professores",
     answer: "Estou a lançar as notas.",
+    work: {
+      title: "O professor lança, o sistema faz as contas",
+      text: "Cada professor entra com a sua conta e vê só as suas turmas e disciplinas.",
+      points: [
+        "Prazos de lançamento por trimestre",
+        "Médias e faltas calculadas pelas regras da escola",
+        "A direcção vê quem já entregou as notas",
+      ],
+    },
     photo: professor,
     corner: "right",
     screen: {
@@ -53,6 +73,15 @@ export const ROLL: readonly RollEntry[] = [
     id: "propinas",
     name: "Propinas",
     answer: "Sei quem falta pagar.",
+    work: {
+      title: "Sabe quem pagou e quem falta",
+      text: "Da cobrança do mês ao fecho de caixa, com a conta de cada aluno à vista.",
+      points: [
+        "Cobranças por classe, curso ou turma",
+        "Multas por atraso calculadas sozinhas",
+        "Lista de quem está fora do prazo",
+      ],
+    },
     photo: secretaria,
     corner: "right",
     screen: {
@@ -65,6 +94,15 @@ export const ROLL: readonly RollEntry[] = [
     id: "notas",
     name: "Notas",
     answer: "Passei!",
+    work: {
+      title: "Da nota à pauta, sem passar a limpo",
+      text: "As notas lançadas chegam à pauta e ao boletim. Ninguém volta a copiar nada.",
+      points: [
+        "Mini-pautas, pautas e boletins",
+        "Apuramento dos resultados no fim do ano",
+        "Tudo em PDF ou Word, pronto a imprimir",
+      ],
+    },
     photo: aluno,
     corner: "left",
     screen: {

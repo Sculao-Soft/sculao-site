@@ -1,32 +1,37 @@
 /* ==========================================================================
-   Hero: a chamada
-   Vem do post e do motion de Ano Novo: laranja, a bola no lugar da letra, o eco
-   em contorno, a etiqueta inclinada, a folha rasgada e o lápis.
+   Hero. Vem do post e do motion de Ano Novo: laranja, a bola no lugar da letra,
+   o eco em contorno, a etiqueta inclinada, a folha rasgada e o lápis.
 
-   Entrada: 0,2 s a bola cai · 0,7 s a folha entra · 1,1 s as pessoas sentam-se
-   1,9 s começa a chamada (useRollCall.ts).
+   Entrada: 0,2 s a bola cai · 0,7 s a folha e o computador entram · 1,3 s o
+   gráfico cresce · 2,1 s o lápis marca · 2,7 s sai a factura. O que está dentro
+   do computador anima-se em `HeroStage` e `DashboardScreen`.
    ========================================================================== */
 
-.hero {
-  --title: 22vw;
-  --paper: #fffdfa;
-  --paper-line: #f3e9dc;
+:root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
-
-  position: relative;
-  overflow: clip;
-  background: linear-gradient(
+  --paper: #fffdfa;
+  --paper-line: #f3e9dc;
+  --brand-gradient: linear-gradient(
     146deg,
     var(--sc-brand-light),
     var(--sc-brand-mid) 46%,
     var(--sc-brand-end)
   );
+}
+
+.hero {
+  --title: 21vw;
+
+  position: relative;
+  overflow: clip;
+  margin-top: calc(var(--header-space) * -1);
+  background: var(--brand-gradient);
   color: var(--sc-ink-primary);
 }
 
 .hero-copy {
-  padding: 6.25rem var(--page-gutter) 2.5rem;
+  padding: calc(var(--header-space) + 2.25rem) var(--page-gutter) 2.25rem;
 }
 
 /* ---------- Título ---------- */
@@ -51,7 +56,7 @@
   display: inline-block;
 }
 
-.hero-ball {
+.ball-letter {
   display: inline-block;
   width: 0.63em;
   height: 0.63em;
@@ -60,28 +65,11 @@
   overflow: visible;
 }
 
-.hero-dots {
-  fill: var(--sc-brand-mid);
-}
-
-.hero-dots circle {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.hero[data-called="0"] .hero-dots :nth-child(1),
-.hero[data-called="1"] .hero-dots :nth-child(2),
-.hero[data-called="2"] .hero-dots :nth-child(3),
-.hero[data-called="3"] .hero-dots :nth-child(4) {
-  animation: hero-answered 0.7s ease-in-out;
-}
-
 /* A máscara desce um pouco para não cortar a vírgula. */
 .hero-rise {
   display: inline-block;
   position: relative;
   overflow: clip;
-  overflow-clip-margin: 0;
   margin-bottom: -0.2em;
   padding-bottom: 0.2em;
   vertical-align: top;
@@ -93,20 +81,13 @@
   left: 0;
   color: transparent;
   -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.7);
-  translate: 0 0.8em;
-}
-
-/* O segundo eco desaparece antes de chegar ao texto. */
-.hero-echo:first-child {
-  translate: 0 1.56em;
-  opacity: 0.6;
-  mask-image: linear-gradient(#000 45%, transparent 66%);
+  translate: 0 0.74em;
 }
 
 .hero-label {
   display: inline-block;
   position: relative;
-  margin-top: 0.34em;
+  margin-top: 0.3em;
   margin-left: -0.06em;
   padding: 0.2em 0.36em 0.26em;
   border-radius: 0.2em;
@@ -119,40 +100,69 @@
   rotate: -5deg;
 }
 
-/* ---------- Texto e botão ---------- */
+/* ---------- Texto e botões ---------- */
 
 .hero-text {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-top: clamp(1.25rem, 4.2svh, 2.5rem);
+  margin-top: clamp(1.25rem, 3.6svh, 2.25rem);
 }
 
-.hero-text > p:first-child {
-  max-width: 27rem;
-  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+.hero-text > p {
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.32vw, 1.25rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.5;
   letter-spacing: -0.012em;
 }
 
-.hero-text > a {
-  width: 100%;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: clamp(1.125rem, 3svh, 1.75rem);
 }
 
-.hero-note {
-  margin-top: 0.625rem;
+.hero-actions a {
+  flex: 1 1 auto;
+}
+
+.hero-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 1.5rem;
+  margin-top: clamp(1.125rem, 3svh, 1.75rem);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-reasons li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A factura electrónica tem a linha só para si. */
+.hero-reasons li:first-child {
+  flex-basis: 100%;
+}
+
+.agt-mark {
+  display: inline-block;
+  padding: 0.34em 0.5em 0.36em;
+  border-radius: 0.36em;
+  background: var(--sc-ink-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.03em;
 }
 
 /* ---------- Folha ---------- */
 
 .hero-paper {
   position: relative;
-  padding: 4.5rem var(--page-gutter) 6.5rem;
+  padding: 4rem var(--page-gutter) 8rem;
 }
 
 .hero-sheet {
@@ -180,313 +190,40 @@
   background: #f1e7da;
 }
 
-/* ---------- Computador e pessoas ---------- */
-
-.hero-stage {
-  position: relative;
-  container-type: inline-size;
-  width: 100%;
-  max-width: 35rem;
-  margin-inline: auto;
-}
-
-.hero-people {
-  display: flex;
-  justify-content: space-between;
-  height: 14.5cqw;
-  padding-inline: 3.5cqw;
-}
-
-.hero-person {
-  position: relative;
-  width: 21.5cqw;
-  height: 22cqw;
-  cursor: pointer;
-  transition: translate 0.55s var(--spring);
-}
-
-.hero-person img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-person [data-corner="left"] {
-  border-top-left-radius: 52%;
-}
-
-.hero-person [data-corner="right"] {
-  border-top-right-radius: 52%;
-}
-
-.hero-person[data-up="true"] {
-  translate: 0 -6.5cqw;
-}
-
-@media (hover: hover) {
-  .hero-person[data-up="false"]:hover {
-    translate: 0 -2cqw;
-  }
-}
-
-.hero-answer {
-  position: absolute;
-  bottom: calc(100% - 7cqw);
-  left: 84%;
-  z-index: 1;
-  padding: 0.4em 0.75em 0.45em;
-  border-radius: 0.8em 0.8em 0.8em 0.15em;
-  background: var(--sc-ink-primary);
-  color: #fff;
-  font-size: clamp(0.8125rem, 2.7cqw, 1.0625rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-  transform-origin: 0 100%;
-  scale: 0;
-  transition: scale 0.14s ease-in;
-  pointer-events: none;
-}
-
-.hero-person:nth-child(n + 3) .hero-answer {
-  right: 84%;
-  left: auto;
-  border-radius: 0.8em 0.8em 0.15em 0.8em;
-  transform-origin: 100% 100%;
-}
-
-.hero-person[data-up="true"] .hero-answer {
-  scale: 1;
-  transition: scale 0.4s var(--spring) 0.22s;
-}
-
-.hero-monitor {
-  position: relative;
-  isolation: isolate;
-  padding: 1.7cqw;
-  border-radius: 2.8cqw;
-  background: var(--sc-ink-primary);
-  box-shadow: 0 3cqw 6cqw -2cqw rgb(21 20 25 / 0.35);
-}
-
-.hero-screen {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: 1.4cqw;
-  background: #fff;
-}
-
-.hero-screen > div {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.28s ease-out,
-    visibility 0s 0.28s;
-}
-
-.hero-screen > div[data-active="true"] {
-  z-index: 1;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.28s ease-out;
-}
-
-.hero-screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-.hero-stand {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  z-index: -1;
-  width: 21cqw;
-  height: 10cqw;
-  background: linear-gradient(#a9a8ae, #cfced2 35%, #d8d7da);
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-  translate: -50% -1px;
-}
-
-/* ---------- A chamada ---------- */
-
-.hero-roll {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.hero-roll button {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3.25rem;
-  padding: 0 0.625rem 0 0.75rem;
-  border: 1.5px solid var(--sc-border-chrome);
-  border-radius: 0.875rem;
-  background: #fff;
-  box-shadow: 0 0.5rem 1.25rem -0.5rem rgb(21 20 25 / 0.22);
-  color: var(--sc-ink-primary);
-  font-size: clamp(0.875rem, 4.3vw, 1.0625rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s,
-    rotate 0.4s var(--spring);
-}
-
-.hero-roll button:nth-of-type(1) {
-  rotate: -2.5deg;
-}
-.hero-roll button:nth-of-type(2) {
-  rotate: 1.5deg;
-}
-.hero-roll button:nth-of-type(3) {
-  rotate: 1.5deg;
-}
-.hero-roll button:nth-of-type(4) {
-  rotate: -2deg;
-}
-
-.hero-roll button:hover {
-  rotate: 0deg;
-}
-
-.hero[data-called] .hero-roll [aria-selected="true"] {
-  border-color: #f0b873;
-  background: var(--sc-mosaic-peach);
-  rotate: 0deg;
-}
-
-.hero-number {
-  color: var(--sc-brand-text);
-}
-
-.hero-roll [data-box] {
-  flex: none;
-  width: 1.5em;
-  height: 1.5em;
-  margin-left: auto;
-  border: 2px solid #b9b5af;
-  border-radius: 0.5rem;
-  background: #fff;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition:
-    background-color 0.15s 0.34s,
-    border-color 0.15s 0.34s;
-}
-
-.hero-roll [data-box] path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1.05;
-  transition: stroke-dashoffset 0.26s ease-out 0.38s;
-}
-
-.hero-roll [data-present="true"] [data-box] {
-  border-color: var(--sc-brand);
-  background: var(--sc-brand);
-}
-
-.hero-roll [data-present="true"] [data-box] path {
-  stroke-dashoffset: 0;
-}
-
-/* A ponta fica em (0, 0): `translate` leva-a ao quadrado. */
-.hero-pencil {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 0;
-  height: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    translate 0.4s cubic-bezier(0.7, 0, 0.2, 1),
-    opacity 0.2s;
-}
-
-.hero[data-called] .hero-pencil {
-  opacity: 1;
-}
-
-.hero-pencil-art {
-  --pencil: 7.5rem;
-  display: block;
-  width: var(--pencil);
-  max-width: none;
-  margin-top: calc(var(--pencil) * -0.0764);
-  filter: drop-shadow(-0.5rem 0.25rem 0.375rem rgb(90 46 0 / 0.25));
-  rotate: 70deg;
-  transform-origin: 0 50%;
-}
-
 /* ---------- Ecrãs largos: a folha passa para o lado ---------- */
 
 @media (min-width: 40rem) {
   .hero {
-    --title: min(20vw, 10rem);
+    --title: min(19vw, 9.5rem);
   }
 
-  .hero-text > a {
-    width: auto;
+  .hero-actions a {
+    flex: 0 0 auto;
   }
 
-  .hero-screen {
-    aspect-ratio: 8 / 5;
-  }
-
-}
-
-/* Numa só fila quando o computador tem largura para isso. */
-@container (min-width: 32rem) {
-  .hero-roll {
-    display: flex;
-    margin-inline: -1rem;
-  }
-
-  .hero-roll button {
-    flex: 1 1 auto;
-  }
-
-  .hero-pencil-art {
-    --pencil: 11.5rem;
-    rotate: 56deg;
+  .hero-paper {
+    padding-bottom: 5.5rem;
   }
 }
 
 @media (min-width: 64rem) {
   .hero {
-    --title: min(10.3vw, 18.5svh, 14rem);
+    --title: min(9.1vw, 15.2svh, 10.25rem);
 
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: max(38rem, 100svh);
+    min-height: max(39rem, 100svh);
   }
 
   .hero-copy {
     align-self: center;
-    padding: 5.5rem 0 1.5rem var(--page-gutter);
+    padding: calc(var(--header-space) + 1.25rem) 2rem 1.25rem var(--page-gutter);
   }
 
   .hero-paper {
     display: flex;
     align-items: center;
-    padding: 5.75rem calc(var(--page-gutter) * 0.8) 2.5rem 0;
+    padding: calc(var(--header-space) + 1.5rem) var(--page-gutter) 2rem 0;
   }
 
   .hero-sheet {
@@ -504,17 +241,6 @@
   .hero-sheet > div:first-child {
     --torn: var(--torn-left-edge);
   }
-
-  /* O computador passa um pouco por cima do rasgão. */
-  .hero-stage {
-    width: min(100%, (100svh - 18.5rem) * 1.5);
-    min-width: 28rem;
-    max-width: 54rem;
-  }
-
-  .hero-roll {
-    margin-top: 1.25rem;
-  }
 }
 
 /* ---------- Entrada ---------- */
@@ -527,7 +253,7 @@
     animation: hero-from-right 0.7s var(--ease-out) backwards;
   }
   .hero-ball {
-    animation: hero-drop 1.05s 0.15s backwards;
+    animation: ball-drop 1.05s 0.15s backwards;
   }
   .hero-rise > span {
     animation: hero-rise 0.7s 0.1s var(--ease-out) backwards;
@@ -538,46 +264,17 @@
   .hero-label {
     animation: hero-stamp 0.5s 0.72s var(--spring) backwards;
   }
-  .hero-text {
-    animation: hero-fade-up 0.6s 0.5s var(--ease-out) backwards;
+  .hero-text > * {
+    animation: hero-fade-up 0.65s 0.45s var(--ease-out) backwards;
   }
-  .hero-sheet,
-  .hero-monitor,
-  .hero-roll button {
+  .hero-actions {
+    animation-delay: 0.58s;
+  }
+  .hero-reasons {
+    animation-delay: 0.71s;
+  }
+  .hero-sheet {
     animation: hero-paper-in 0.8s 0.6s var(--ease-out) backwards;
-  }
-  .hero-monitor {
-    animation-delay: 0.72s;
-  }
-  .hero-roll button {
-    animation-name: hero-fade-up;
-    animation-delay: 1.2s;
-  }
-  .hero-person {
-    animation: hero-sit 0.6s var(--spring) backwards;
-  }
-  .hero-person:nth-child(1) {
-    animation-delay: 1.15s;
-  }
-  .hero-person:nth-child(2) {
-    animation-delay: 1.25s;
-  }
-  .hero-person:nth-child(3) {
-    animation-delay: 1.35s;
-  }
-  .hero-person:nth-child(4) {
-    animation-delay: 1.45s;
-  }
-  .hero-pencil-art {
-    animation: hero-tick 0.3s 0.36s ease-out both;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero *,
-  .hero *::before {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
   }
 }
 
@@ -594,7 +291,7 @@
 }
 
 /* Cai, achata, salta uma vez e assenta: os tempos do motion. */
-@keyframes hero-drop {
+@keyframes ball-drop {
   0% {
     transform: translateY(-110vh) rotate(-300deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
@@ -640,16 +337,6 @@
   }
 }
 
-/* O ponto do símbolo responde com quem foi chamado. */
-@keyframes hero-answered {
-  35% {
-    scale: 1.55;
-  }
-  70% {
-    scale: 0.9;
-  }
-}
-
 @keyframes hero-fade-up {
   from {
     transform: translateY(1.5rem);
@@ -660,27 +347,6 @@
 @keyframes hero-paper-in {
   from {
     transform: translateY(60vh);
-  }
-}
-
-/* Escondidas até haver computador à frente. */
-@keyframes hero-sit {
-  from {
-    visibility: hidden;
-    transform: translateY(20cqw);
-  }
-}
-
-/* A ponta faz o visto enquanto o traço se desenha. */
-@keyframes hero-tick {
-  0% {
-    transform: translate(-0.4rem, 0);
-  }
-  35% {
-    transform: translate(-0.1rem, 0.25rem);
-  }
-  100% {
-    transform: translate(0.4rem, -0.3rem);
   }
 }
 

@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { CallToAction } from "@/components/home/CallToAction";
+import { Features } from "@/components/home/Features";
 import { Hero } from "@/components/home/Hero";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Invoicing } from "@/components/home/Invoicing";
+import { Questions } from "@/components/home/Questions";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -11,11 +15,13 @@ export const viewport: Viewport = { themeColor: "#ffb868" };
 
 export default function HomePage() {
   return (
-    <>
-      <SiteHeader tone="hero" />
-      <main>
-        <Hero />
-      </main>
-    </>
+    <main>
+      <Hero />
+      <Features />
+      <Invoicing />
+      <HowItWorks />
+      <Questions />
+      <CallToAction />
+    </main>
   );
 }

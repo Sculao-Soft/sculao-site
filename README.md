@@ -28,10 +28,11 @@ Não há servidor: nada de formulários, cookies, redireccionamentos ou `next/im
 src/
   app/                 páginas, ícones, imagem de partilha, robots e sitemap
   assets/images/hero/  pessoas e ecrãs do sistema, com alunos fictícios
-  assets/styles/       cores, letra e animações do hero
+  assets/styles/       cores e letra (`globals`) e um ficheiro por parte da página
   components/brand/    símbolo e logótipo
-  components/home/     hero da página inicial
+  components/home/     secções da página inicial, pela ordem de `app/page.tsx`
   components/layout/   cabeçalho e rodapé
+  components/motion/   entradas ao descer a página
   components/seo/      dados para os motores de pesquisa
   components/ui/       ícones e botões
   config/site.ts       textos, contactos e endereço
@@ -45,9 +46,21 @@ src/
 - **Ícones:** Hugeicons, sempre através de `Icon`.
 - **Uma página nova** precisa de `title`, `description` e `alternates.canonical`, e de entrar em `sitemap.ts`.
 
-## Hero
+## Página inicial
 
-É uma chamada, como no motion de Ano Novo: cada pessoa levanta-se, responde e mostra o seu ecrã. Os nomes, as respostas e as imagens estão em `components/home/roll.ts`; os tempos, em `useRollCall.ts` e `hero.css`.
+| Secção | O que responde |
+| :--- | :--- |
+| `Hero` | O que é, para quem é, e o painel verdadeiro |
+| `Features` | O que faz para cada pessoa da escola (a chamada; textos em `roll.ts`) |
+| `Invoicing` | Como sai a factura electrónica |
+| `HowItWorks` | Onde ficam os dados, o que precisa de internet e como se começa |
+| `Questions` | As dúvidas que travam a decisão |
+| `CallToAction` | Mandar DEMO no WhatsApp |
+
+- **O menu** vem de `site.nav`: cada `id` é o de uma secção.
+- **Animação:** [Motion](https://motion.dev), com `Reveal` e `RiseTitle`. A entrada do título do hero é em CSS, para não esperar pelo JavaScript. Com menos movimento pedido no aparelho, as coisas só aparecem; sem JavaScript, está tudo à vista.
+- **O gráfico do painel** é desenhado por cima do ecrã capturado, a partir de `painel-colunas.json`.
+- **AGT:** quando houver número de validação, escreva-o em `site.agtValidation` e ele aparece na secção da factura.
 
 ## O que não escrever
 
