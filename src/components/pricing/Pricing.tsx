@@ -10,23 +10,22 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { Person } from "@/components/ui/Person";
 import { kwanzas, monthlyPrice, pricing, thousands } from "@/config/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { FeeBooklet } from "./FeeBooklet";
-import { positionOf, studentsAt, StudentsRuler } from "./StudentsRuler";
+import { positionOf, studentsAt, StudentsSlider } from "./StudentsSlider";
 
 const INCLUDED = [
   "Utilizadores sem limite",
-  "Alunos, matrículas e turmas",
-  "Propinas, multas e fecho de caixa",
-  "Factura electrónica e SAF-T",
-  "Notas, pautas e boletins",
-  "Declarações e guias em PDF ou Word",
-  "Cópias de segurança todos os dias",
-  "Actualizações e apoio pelo WhatsApp",
+  "Matrículas e turmas",
+  "Propinas e multas",
+  "Factura electrónica",
+  "Notas e pautas",
+  "Declarações e guias",
+  "Cópias de segurança",
+  "Apoio pelo WhatsApp",
 ] as const;
 
 const MONTHS_FREE = 12 - pricing.monthsPaidYearly;
 
-/** O preço: a escola diz quantos alunos tem e a caderneta carimba-se. */
+/** O preço: um cartão só. A escola diz quantos alunos tem e vê quanto paga. */
 export function Pricing() {
   const [students, setStudents] = useState(420);
   /** O que está escrito no campo, que fica vazio enquanto a pessoa o apaga. */
@@ -36,7 +35,6 @@ export function Pricing() {
 
   const monthly = monthlyPrice(students);
   const total = monthly && monthly * (yearly ? pricing.monthsPaidYearly : 1);
-  const perStudent = total && total / (yearly ? 12 : 1) / students;
 
   const write = (value: string) => {
     const digits = value.replace(/\D/g, "").slice(0, 5);
@@ -56,77 +54,6 @@ export function Pricing() {
       <div className="pricing-copy">
         <p className="note">Quanto custa o Sculão?</p>
         <RiseTitle text="A escola também paga propina." label="A nossa é pequena." />
-        <p className="section-lead">
-          Sem planos nem módulos: o preço só depende dos alunos.
-        </p>
-
-        <p className="pricing-students">
-          <label htmlFor="alunos">A minha escola tem</label>{" "}
-          <input
-            id="alunos"
-            name="alunos"
-            inputMode="numeric"
-            autoComplete="off"
-            value={typed}
-            onChange={({ target }) => write(target.value)}
-            onBlur={() => setTyped(String(students))}
-          />{" "}
-          alunos.
-        </p>
-        <StudentsRuler
-          students={students}
-          position={position}
-          onMove={move}
-          onStep={(next) => write(String(next))}
-        />
-
-        <div className="pricing-total" aria-live="polite">
-          <p className="pricing-value">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <m.span
-                key={total}
-                initial={{ y: "60%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: "-60%", opacity: 0 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {total ? kwanzas(total) : "Falamos"}
-              </m.span>
-            </AnimatePresence>
-            {total && <span>{yearly ? "por ano" : "por mês"}</span>}
-          </p>
-          <p>
-            {perStudent
-              ? `São cerca de ${kwanzas(Math.max(1, perStudent))} por aluno, por mês.`
-              : "Para uma escola deste tamanho, fazemos-lhe uma proposta."}
-          </p>
-        </div>
-
-        <fieldset className="pricing-period">
-          <legend className="sr-only">Como quer pagar</legend>
-          {[false, true].map((value) => (
-            <label key={String(value)}>
-              <input
-                type="radio"
-                name="periodo"
-                checked={yearly === value}
-                onChange={() => setYearly(value)}
-              />
-              {value ? "O ano inteiro" : "Mês a mês"}
-              {value && <strong>{MONTHS_FREE} meses de oferta</strong>}
-            </label>
-          ))}
-        </fieldset>
-
-        <LinkButton
-          variant="brand"
-          href={whatsappUrl(
-            `Olá, Sculão. A minha escola tem ${thousands(students)} alunos e quero ver a DEMO.`
-          )}
-        >
-          <Icon name="whatsapp" />
-          Pedir demonstração
-        </LinkButton>
       </div>
 
       <div className="pricing-stage">
@@ -135,11 +62,78 @@ export function Pricing() {
           alt="O tesoureiro, espantado com o preço, de mão no peito."
           answer="Só isto?"
         />
-        <FeeBooklet students={students} monthly={monthly} yearly={yearly} />
+        <div className="price-card">
+          <p className="price-students">
+            <label htmlFor="alunos">Quantos alunos tem a escola?</label>
+            <input
+              id="alunos"
+              name="alunos"
+              inputMode="numeric"
+              autoComplete="off"
+              value={typed}
+              onChange={({ target }) => write(target.value)}
+              onBlur={() => setTyped(String(students))}
+            />
+          </p>
+          <StudentsSlider
+            students={students}
+            position={position}
+            onMove={move}
+            onStep={(next) => write(String(next))}
+          />
+
+          <fieldset className="price-period">
+            <legend className="sr-only">Como quer pagar</legend>
+            {[false, true].map((value) => (
+              <label key={String(value)}>
+                <input
+                  type="radio"
+                  name="periodo"
+                  checked={yearly === value}
+                  onChange={() => setYearly(value)}
+                />
+                {value ? "Por ano" : "Por mês"}
+              </label>
+            ))}
+          </fieldset>
+
+          <div aria-live="polite">
+            <p className="price-value">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <m.span
+                  key={total}
+                  initial={{ y: "60%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: "-60%", opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {total ? kwanzas(total) : "Falamos"}
+                </m.span>
+              </AnimatePresence>
+            </p>
+            <p className="price-detail">
+              {!total
+                ? "Fazemos uma proposta para a sua escola."
+                : yearly
+                  ? `por ano, com ${MONTHS_FREE} meses de oferta`
+                  : "por mês, com tudo incluído"}
+            </p>
+          </div>
+
+          <LinkButton
+            variant="brand"
+            className="w-full"
+            href={whatsappUrl(
+              `Olá, Sculão. A minha escola tem ${thousands(students)} alunos e quero ver a DEMO.`
+            )}
+          >
+            <Icon name="whatsapp" />
+            Pedir demonstração
+          </LinkButton>
+        </div>
       </div>
 
       <div className="pricing-included">
-        <h3>Em qualquer tamanho, o Sculão inteiro</h3>
         <ul>
           {INCLUDED.map((item) => (
             <li key={item}>
@@ -149,10 +143,8 @@ export function Pricing() {
           ))}
         </ul>
         <p>
-          Preço de lançamento: quem entrar agora mantém-no durante{" "}
-          {pricing.launchMonths} meses. Ao valor acresce o IVA, quando se aplica. A
-          instalação, a formação e a passagem dos dados antigos combinam-se antes de
-          começar.
+          Preço de lançamento, garantido {pricing.launchMonths} meses. Acresce o IVA,
+          quando se aplica. Instalação, formação e dados antigos à parte.
         </p>
       </div>
     </section>

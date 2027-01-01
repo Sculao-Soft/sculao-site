@@ -1,7 +1,7 @@
 import type { CSSProperties, KeyboardEvent } from "react";
-import { kwanzas, LAST_TIER, pricing, thousands } from "@/config/pricing";
+import { pricing, thousands } from "@/config/pricing";
 
-/** Onde a régua começa, onde muda de preço e onde acaba. */
+/** Onde a linha começa, onde muda de preço e onde acaba. */
 const STOPS = [50, ...pricing.tiers.map(({ upTo }) => upTo), 3_000];
 const LENGTH = STOPS.length - 1;
 
@@ -29,7 +29,7 @@ const KEYS: Record<string, number> = {
   PageDown: -100,
 };
 
-interface StudentsRulerProps {
+interface StudentsSliderProps {
   students: number;
   position: number;
   /** A bola foi arrastada. */
@@ -38,15 +38,13 @@ interface StudentsRulerProps {
   onStep: (students: number) => void;
 }
 
-/** A bola rola pela régua; cada troço é um escalão, com o seu preço. */
-export function StudentsRuler({
+/** A bola da marca rola pela linha; os números são onde o preço muda. */
+export function StudentsSlider({
   students,
   position,
   onMove,
   onStep,
-}: StudentsRulerProps) {
-  const tier = pricing.tiers.findIndex(({ upTo }) => students <= upTo);
-
+}: StudentsSliderProps) {
   const onKeyDown = (event: KeyboardEvent) => {
     const step = KEYS[event.key];
     if (!step) return;
@@ -55,7 +53,7 @@ export function StudentsRuler({
   };
 
   return (
-    <div className="ruler" style={{ "--at": position / LENGTH } as CSSProperties}>
+    <div className="slider" style={{ "--at": position / LENGTH } as CSSProperties}>
       <input
         type="range"
         aria-label="Número de alunos"
@@ -67,18 +65,13 @@ export function StudentsRuler({
         onChange={({ target }) => onMove(target.valueAsNumber)}
         onKeyDown={onKeyDown}
       />
-      <dl>
-        {pricing.tiers.map(({ upTo, monthly }, index) => (
-          <div key={upTo} data-current={index === tier}>
-            <dt>até {thousands(upTo)}</dt>
-            <dd>{kwanzas(monthly)}</dd>
-          </div>
+      <p className="slider-stops" aria-hidden="true">
+        {pricing.tiers.map(({ upTo }, index) => (
+          <span key={upTo} style={{ "--stop": (index + 1) / LENGTH } as CSSProperties}>
+            {thousands(upTo)}
+          </span>
         ))}
-        <div data-current={tier < 0}>
-          <dt>mais de {thousands(LAST_TIER.upTo)}</dt>
-          <dd>proposta</dd>
-        </div>
-      </dl>
+      </p>
     </div>
   );
 }
