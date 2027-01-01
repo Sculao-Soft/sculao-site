@@ -1,61 +1,79 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import menino from "@/assets/images/hero/menino.webp";
 import { AgtMark } from "@/components/ui/AgtMark";
 import { Icon } from "@/components/ui/Icon";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { demoUrl } from "@/lib/whatsapp";
+import { HeroDepth } from "./HeroDepth";
 import { HeroHeadline } from "./HeroHeadline";
-import { HeroStage } from "./HeroStage";
+import { NotebookDoodles } from "./NotebookDoodles";
+import { PaperPlane } from "./PaperPlane";
 
-/** O que pesa na decisão de um director, em três linhas. */
-const REASONS: readonly { mark: ReactNode; text: string }[] = [
-  { mark: <AgtMark />, text: "Factura electrónica comunicada à AGT" },
-  { mark: <Icon name="offline" size={22} />, text: "Funciona mesmo sem internet" },
-  { mark: <Icon name="pin" size={22} />, text: "Feito em Angola" },
+/** O que pesa na decisão de um director. */
+const FACTS: readonly ReactNode[] = [
+  <>
+    Factura electrónica <AgtMark />
+  </>,
+  "Funciona sem internet",
+  "Feito em Angola",
 ];
 
 /**
- * A abertura, com a linguagem do post e do motion de Ano Novo: a bola cai no
- * lugar da letra, a folha rasgada entra e o lápis marca o que interessa.
+ * A abertura: o aluno sai a correr de trás da folha de papel e deixa-a para
+ * trás. As entradas são todas em CSS (`hero.css`).
  */
 export function Hero() {
   return (
-    <section className="hero">
+    <HeroDepth>
       <div className="hero-copy">
         <HeroHeadline />
-        <div className="hero-text">
-          <p>
-            O Sculão é o sistema de gestão escolar para colégios e escolas de
-            Angola. Matrículas, propinas, notas, pautas e factura electrónica num
-            só lugar, no computador da sua escola.
-          </p>
-          <div className="hero-actions">
-            <LinkButton href={demoUrl}>
-              <Icon name="whatsapp" />
-              Pedir demonstração
-            </LinkButton>
-            <LinkButton variant="outline" href="#funcionalidades">
-              Ver o que faz
-              <Icon name="arrowDown" />
-            </LinkButton>
-          </div>
-          <ul className="hero-reasons">
-            {REASONS.map(({ mark, text }) => (
-              <li key={text}>
-                {mark}
-                {text}
-              </li>
-            ))}
-          </ul>
+        <p className="hero-text">
+          <strong>Deixe a papelada para trás.</strong> Matrículas, propinas,
+          notas e facturas num só sistema.
+        </p>
+        <div className="hero-actions">
+          <LinkButton href={demoUrl}>
+            <Icon name="whatsapp" />
+            Pedir demonstração
+          </LinkButton>
+          <LinkButton variant="outline" href="#funcionalidades">
+            <span className="max-sm:sr-only">Ver o que faz</span>
+            <Icon name="arrowDown" />
+          </LinkButton>
         </div>
       </div>
 
-      <div className="hero-paper">
-        <div className="hero-sheet" aria-hidden="true">
-          <div />
-          <div />
-        </div>
-        <HeroStage />
+      <div className="hero-student">
+        <PaperPlane />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={menino.src}
+          width={menino.width}
+          height={menino.height}
+          alt="Aluno a correr e a sorrir, de mochila às costas."
+          fetchPriority="high"
+        />
+        <span className="hero-answer" aria-hidden="true">
+          Presente!
+        </span>
       </div>
-    </section>
+
+      <div className="hero-sheet" aria-hidden="true">
+        <div />
+        <div />
+        <NotebookDoodles />
+      </div>
+
+      <ul className="hero-facts">
+        {FACTS.map((fact, index) => (
+          <li key={index} style={{ "--i": index } as CSSProperties}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.5 12.6 10.6 16.6 18 8" pathLength={1} />
+            </svg>
+            <span>{fact}</span>
+          </li>
+        ))}
+      </ul>
+    </HeroDepth>
   );
 }

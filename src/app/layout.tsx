@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { site } from "@/config/site";
@@ -53,7 +52,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </style>
         </noscript>
         <MotionProvider>
-          <SiteHeader />
           {children}
           <SiteFooter />
         </MotionProvider>

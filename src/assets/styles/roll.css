@@ -220,7 +220,7 @@
 }
 
 .roll-list [data-box] path {
-  stroke-dasharray: 1;
+  stroke-dasharray: 1 2;
   stroke-dashoffset: 1.05;
   transition: stroke-dashoffset 0.26s ease-out 0.38s;
 }

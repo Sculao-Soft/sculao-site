@@ -746,7 +746,7 @@
 
   .questions-intro {
     position: sticky;
-    top: calc(var(--header-space) + 2rem);
+    top: 4rem;
     align-self: start;
   }
 

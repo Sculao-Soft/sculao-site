@@ -1,35 +1,21 @@
 /* ==========================================================================
-   Cabeçalho: uma folha branca que fica à frente da página.
-   O hero sobe para trás dela (`--header-space`).
+   Cabeçalho: sem fundo, por cima do laranja do hero.
+   No telemóvel, o menu é uma folha que desce e fica rasgada em baixo.
    ========================================================================== */
 
 :root {
-  --header-top: 0.75rem;
-  --header-height: 4rem;
-  --header-space: calc(var(--header-top) + var(--header-height));
-}
-
-/* As secções já trazem espaço em cima: a folha tapa só esse espaço. */
-html {
-  scroll-padding-top: 1.5rem;
-}
-
-@media (min-width: 64rem) {
-  html {
-    scroll-padding-top: 0;
-  }
+  --header-height: 4.5rem;
 }
 
 .site-header {
-  position: sticky;
-  top: var(--header-top);
-  z-index: 40;
-  margin: var(--header-top) calc(var(--page-gutter) - 0.75rem) 0;
-  border-radius: 1.125rem;
-  background: #fff;
-  box-shadow:
-    0 0 0 1px rgb(21 20 25 / 0.06),
-    0 0.75rem 2rem -0.75rem rgb(90 46 0 / 0.35);
+  position: relative;
+  z-index: 10;
+  color: var(--sc-ink-primary);
+}
+
+.site-header[data-tone="hero"] {
+  position: absolute;
+  inset: 0 0 auto;
 }
 
 .site-bar {
@@ -38,32 +24,30 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
   height: var(--header-height);
-  padding-inline: 0.75rem 0.625rem;
-  border-radius: inherit;
-  background: inherit;
+  padding-inline: var(--page-gutter);
 }
 
-.site-nav {
+.site-nav,
+.site-tiktok {
   display: none;
 }
 
-.site-nav a {
+.site-nav a,
+.site-tiktok {
   position: relative;
-  display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  color: var(--sc-ink-secondary);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-  transition: color 0.2s;
+  white-space: nowrap;
 }
 
-.site-nav a:hover,
-.site-nav [aria-current] {
-  color: var(--sc-ink-primary);
+.site-nav a {
+  display: inline-flex;
 }
 
 .site-nav svg {
@@ -74,8 +58,8 @@ html {
   height: 0.5rem;
   overflow: visible;
   fill: none;
-  stroke: var(--sc-brand);
-  stroke-width: 2.5;
+  stroke: currentColor;
+  stroke-width: 2.25;
   stroke-linecap: round;
   clip-path: inset(-4px 104% -4px -4px);
   transition: clip-path 0.4s cubic-bezier(0.5, 0, 0.2, 1);
@@ -85,9 +69,13 @@ html {
   vector-effect: non-scaling-stroke;
 }
 
-.site-nav a:hover svg,
-.site-nav [aria-current] svg {
+.site-nav a:is(:hover, :focus-visible) svg {
   clip-path: inset(-4px);
+}
+
+.site-tiktok:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .site-toggle {
@@ -95,42 +83,47 @@ html {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
+  margin-right: -0.5625rem;
   border-radius: 0.625rem;
-  color: var(--sc-ink-primary);
   cursor: pointer;
 }
 
-/* Abre por cima da página, sem a empurrar. */
+/* ---------- Menu do telemóvel ---------- */
+
 .site-menu {
   position: absolute;
-  top: calc(100% - 1rem);
-  right: 0;
-  left: 0;
-  overflow: hidden;
-  border-radius: 0 0 1.125rem 1.125rem;
-  background: #fff;
-  box-shadow: 0 1.5rem 2rem -0.75rem rgb(90 46 0 / 0.35);
+  inset: 0 0 auto;
+  padding: var(--header-height) var(--page-gutter) 3.5rem;
+  filter: drop-shadow(0 0.5rem 0.875rem rgb(90 46 0 / 0.35));
 }
 
-.site-menu nav {
-  padding: 1rem 0.75rem 0.5rem;
+.site-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  mask:
+    var(--torn-top) 0 0 / 930px 44px repeat-x,
+    linear-gradient(#000 0 0) 0 43px / 100% 100% no-repeat;
+  scale: 1 -1;
 }
 
 .site-menu nav a {
   display: flex;
   align-items: center;
-  min-height: 3.375rem;
-  border-top: 1px solid var(--sc-border-chrome);
-  color: var(--sc-ink-primary);
-  font-size: 1.1875rem;
+  min-height: 3.5rem;
+  border-top: 1.5px solid var(--paper-line);
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .site-menu p {
   display: flex;
-  gap: 1.5rem;
-  padding: 0.25rem 0.75rem 0.75rem;
+  gap: 1.75rem;
+  padding-top: 0.5rem;
+  border-top: 1.5px solid var(--paper-line);
 }
 
 .site-menu p a {
@@ -143,9 +136,13 @@ html {
 }
 
 @media (min-width: 64rem) {
+  :root {
+    --header-height: 5.25rem;
+  }
+
   .site-nav {
     display: flex;
-    gap: clamp(1.25rem, 2.4vw, 2.25rem);
+    gap: clamp(1.25rem, 2.2vw, 2rem);
   }
 
   .site-toggle,
@@ -154,14 +151,9 @@ html {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .site-header {
-    animation: header-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-}
-
-@keyframes header-in {
-  from {
-    transform: translateY(-6rem);
+/* O nome no TikTok só entra quando sobra lugar. */
+@media (min-width: 80rem) {
+  .site-tiktok {
+    display: inline-flex;
   }
 }

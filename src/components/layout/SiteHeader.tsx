@@ -10,40 +10,19 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { site } from "@/config/site";
 import { demoUrl } from "@/lib/whatsapp";
 
-/** A secção que está a meio do ecrã. */
-function useCurrentSection() {
-  const [current, setCurrent] = useState<string | null>(null);
-  useEffect(() => {
-    const visible = new Set<string>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (isIntersecting) visible.add(target.id);
-          else visible.delete(target.id);
-        }
-        setCurrent(site.nav.find(({ id }) => visible.has(id))?.id ?? null);
-      },
-      { rootMargin: "-45% 0px -50%" }
-    );
-    for (const { id } of site.nav) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
-  }, []);
-  return current;
-}
-
-/** O risco a lápis por baixo da secção em que se está. */
+/** O risco a lápis por baixo da ligação. */
 const PencilLine = () => (
   <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
     <path d="M2 5.5C18 2.5 34 2 52 3.6S84 6 98 2.8" />
   </svg>
 );
 
-/** Uma folha por cima da página: acompanha a leitura e diz onde se está. */
-export function SiteHeader() {
-  const current = useCurrentSection();
+interface SiteHeaderProps {
+  /** `hero`: por cima do laranja, com o logótipo de uma só cor. */
+  tone?: "hero" | "page";
+}
+
+export function SiteHeader({ tone = "page" }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -59,31 +38,27 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-tone={tone}>
       <div className="site-bar">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center"
-          onClick={() => setOpen(false)}
-        >
-          <Logo />
+        <Link href="/" className="inline-flex min-h-11 items-center">
+          <Logo tone={tone === "hero" ? "mono" : "color"} />
         </Link>
 
         <nav aria-label="Secções" className="site-nav">
           {site.nav.map(({ id, label }) => (
-            <Link
-              key={id}
-              href={`/#${id}`}
-              aria-current={current === id ? "location" : undefined}
-            >
+            <Link key={id} href={`/#${id}`}>
               {label}
               <PencilLine />
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5">
-          <LinkButton size="md" href={demoUrl}>
+        <div className="flex items-center gap-1 sm:gap-2 lg:gap-14">
+          <a href={site.social.tiktok} className="site-tiktok">
+            <Icon name="tiktok" size={19} />
+            {site.social.tiktok.split("/").at(-1)}
+          </a>
+          <LinkButton variant="outline" size="md" href={demoUrl}>
             <span className="sm:hidden">Pedir demo</span>
             <span className="hidden sm:inline">Pedir demonstração</span>
           </LinkButton>
@@ -96,7 +71,7 @@ export function SiteHeader() {
             aria-label={open ? "Fechar o menu" : "Abrir o menu"}
             onClick={() => setOpen(!open)}
           >
-            <Icon name={open ? "close" : "menu"} size={24} strokeWidth={1.8} />
+            <Icon name={open ? "close" : "menu"} size={26} strokeWidth={2} />
           </button>
         </div>
       </div>
@@ -106,23 +81,16 @@ export function SiteHeader() {
           <m.div
             id="menu"
             className="site-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ y: "-100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "-105%" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <nav aria-label="Menu">
-              {site.nav.map(({ id, label }, index) => (
-                <m.div
-                  key={id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.06 + index * 0.05 }}
-                >
-                  <Link href={`/#${id}`} onClick={() => setOpen(false)}>
-                    {label}
-                  </Link>
-                </m.div>
+              {site.nav.map(({ id, label }) => (
+                <Link key={id} href={`/#${id}`} onClick={() => setOpen(false)}>
+                  {label}
+                </Link>
               ))}
             </nav>
             <p>

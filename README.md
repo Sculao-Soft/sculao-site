@@ -20,6 +20,8 @@ npm run dev     # http://localhost:3001 (a 3000 é do sculao2)
 1. Defina `NEXT_PUBLIC_SITE_URL` no alojamento (ver `.env.example`). Sem ela, as páginas saem com `noindex`.
 2. Corra `npm run build` e publique a pasta `out/`.
 
+**Antes de publicar:** a fotografia do aluno do hero (`menino.webp`) foi recortada de um modelo cuja licença não inclui a imagem. Compre a licença dessa fotografia ou troque o ficheiro por uma nossa, com fundo transparente. O corte à direita e em baixo fica sempre tapado pela folha.
+
 Não há servidor: nada de formulários, cookies, redireccionamentos ou `next/image` com optimização.
 
 ## Pastas
@@ -50,15 +52,17 @@ src/
 
 | Secção | O que responde |
 | :--- | :--- |
-| `Hero` | O que é, para quem é, e o painel verdadeiro |
+| `Hero` | O que é, e as três certezas: AGT, sem internet, feito em Angola |
 | `Features` | O que faz para cada pessoa da escola (a chamada; textos em `roll.ts`) |
+| `DirectionPanel` | O que a direcção vê: o painel verdadeiro, com o gráfico |
 | `Invoicing` | Como sai a factura electrónica |
 | `HowItWorks` | Onde ficam os dados, o que precisa de internet e como se começa |
 | `Questions` | As dúvidas que travam a decisão |
 | `CallToAction` | Mandar DEMO no WhatsApp |
 
-- **O menu** vem de `site.nav`: cada `id` é o de uma secção.
-- **Animação:** [Motion](https://motion.dev), com `Reveal` e `RiseTitle`. A entrada do título do hero é em CSS, para não esperar pelo JavaScript. Com menos movimento pedido no aparelho, as coisas só aparecem; sem JavaScript, está tudo à vista.
+- **O menu** vem de `site.nav`: cada `id` é o de uma secção. O cabeçalho não tem fundo: `tone="hero"` põe-no por cima do laranja.
+- **Animação:** [Motion](https://motion.dev), com `Reveal` e `RiseTitle`. A entrada do hero é toda em CSS, para não esperar pelo JavaScript; os tempos estão no topo de `hero.css`. Com menos movimento pedido no aparelho, as coisas só aparecem; sem JavaScript, está tudo à vista.
+- **A folha do hero** é uma só, em L. `--sheet` é a largura à direita e `--strip` a altura em baixo.
 - **O gráfico do painel** é desenhado por cima do ecrã capturado, a partir de `painel-colunas.json`.
 - **AGT:** quando houver número de validação, escreva-o em `site.agtValidation` e ele aparece na secção da factura.
 

@@ -4,9 +4,9 @@ import narrow from "@/assets/images/hero/painel-estreito.webp";
 import wide from "@/assets/images/hero/painel-largo.webp";
 import { PencilShape } from "./Pencil";
 
-/** Quando o computador já assentou (ver `HeroStage`). */
-const GROW_AT = 1.25;
-const PENCIL_AT = 2.05;
+/** Segundos depois de o computador aparecer (ver `DirectionPanel`). */
+const GROW_AT = 0.5;
+const PENCIL_AT = 1.3;
 const PENCIL_FOR = 0.95;
 
 interface Ring {
@@ -44,7 +44,7 @@ export function DashboardScreen() {
           src={narrow.src}
           width={narrow.width}
           height={narrow.height}
-          fetchPriority="high"
+          loading="lazy"
           alt="Painel do Sculão: dinheiro recebido este mês, o que está fora do prazo e um gráfico com o recebido nos últimos 12 meses."
         />
       </picture>
@@ -70,13 +70,17 @@ export function DashboardScreen() {
                 rx={0.5}
                 fill="var(--sc-brand)"
                 style={{ originY: 1 }}
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 190,
-                  damping: 17,
-                  delay: GROW_AT + index * 0.055,
+                variants={{
+                  hidden: { scaleY: 0 },
+                  shown: {
+                    scaleY: 1,
+                    transition: {
+                      type: "spring",
+                      stiffness: 190,
+                      damping: 17,
+                      delay: GROW_AT + index * 0.055,
+                    },
+                  },
                 }}
               />
             ))}
@@ -87,27 +91,34 @@ export function DashboardScreen() {
               strokeWidth={0.75}
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{
-                pathLength: { duration: PENCIL_FOR, ease: "linear", delay: PENCIL_AT },
-                opacity: { duration: 0.01, delay: PENCIL_AT },
+              variants={{
+                hidden: { pathLength: 0, opacity: 0 },
+                shown: {
+                  pathLength: 1,
+                  opacity: 1,
+                  transition: {
+                    pathLength: { duration: PENCIL_FOR, ease: "linear", delay: PENCIL_AT },
+                    opacity: { duration: 0.01, delay: PENCIL_AT },
+                  },
+                },
               }}
             />
             <m.g
-              initial={{ x: points[0][0], y: points[0][1], opacity: 0 }}
-              animate={{
-                x: points.map(([x]) => x),
-                y: points.map(([, y]) => y),
-                opacity: [0, 1, 1, 0],
-              }}
-              transition={{
-                x: { duration: PENCIL_FOR, ease: "linear", times, delay: PENCIL_AT },
-                y: { duration: PENCIL_FOR, ease: "linear", times, delay: PENCIL_AT },
-                opacity: {
-                  duration: PENCIL_FOR + 0.6,
-                  times: [0, 0.08, 0.8, 1],
-                  delay: PENCIL_AT - 0.12,
+              variants={{
+                hidden: { x: points[0][0], y: points[0][1], opacity: 0 },
+                shown: {
+                  x: points.map(([x]) => x),
+                  y: points.map(([, y]) => y),
+                  opacity: [0, 1, 1, 0],
+                  transition: {
+                    x: { duration: PENCIL_FOR, ease: "linear", times, delay: PENCIL_AT },
+                    y: { duration: PENCIL_FOR, ease: "linear", times, delay: PENCIL_AT },
+                    opacity: {
+                      duration: PENCIL_FOR + 0.6,
+                      times: [0, 0.08, 0.8, 1],
+                      delay: PENCIL_AT - 0.12,
+                    },
+                  },
                 },
               }}
             >

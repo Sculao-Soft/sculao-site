@@ -1,10 +1,10 @@
 /* ==========================================================================
    Hero. Vem do post e do motion de Ano Novo: laranja, a bola no lugar da letra,
-   o eco em contorno, a etiqueta inclinada, a folha rasgada e o lápis.
+   o eco em contorno, a etiqueta inclinada e a folha rasgada. É de trás dela que
+   o aluno sai a correr.
 
-   Entrada: 0,2 s a bola cai · 0,7 s a folha e o computador entram · 1,3 s o
-   gráfico cresce · 2,1 s o lápis marca · 2,7 s sai a factura. O que está dentro
-   do computador anima-se em `HeroStage` e `DashboardScreen`.
+   Entrada: 0,15 s a bola cai · 0,35 s a folha entra · 0,85 s o aluno arranca ·
+   1,2 s o avião levanta voo · 1,5 s ele responde · 1,6 s os três vistos.
    ========================================================================== */
 
 :root {
@@ -12,6 +12,7 @@
   --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
   --paper: #fffdfa;
   --paper-line: #f3e9dc;
+  --flight-ease: cubic-bezier(0.45, 0.05, 0.35, 1);
   --brand-gradient: linear-gradient(
     146deg,
     var(--sc-brand-light),
@@ -21,17 +22,22 @@
 }
 
 .hero {
-  --title: 21vw;
+  --title: 20.5vw;
+  /* A folha: altura do que passa por baixo e largura do que fica à direita. */
+  --strip: 13rem;
+  --sheet: 0px;
 
   position: relative;
+  display: grid;
   overflow: clip;
-  margin-top: calc(var(--header-space) * -1);
   background: var(--brand-gradient);
   color: var(--sc-ink-primary);
 }
 
 .hero-copy {
-  padding: calc(var(--header-space) + 2.25rem) var(--page-gutter) 2.25rem;
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--header-height) + 0.5rem) var(--page-gutter) 0;
 }
 
 /* ---------- Título ---------- */
@@ -103,47 +109,30 @@
 /* ---------- Texto e botões ---------- */
 
 .hero-text {
-  margin-top: clamp(1.25rem, 3.6svh, 2.25rem);
+  max-width: 27rem;
+  margin-top: clamp(1.375rem, 4.4svh, 2.625rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
 }
 
-.hero-text > p {
-  max-width: 34rem;
-  font-size: clamp(1.0625rem, 1.32vw, 1.25rem);
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.012em;
+.hero-text strong {
+  font-weight: 700;
 }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: clamp(1.125rem, 3svh, 1.75rem);
 }
 
 .hero-actions a {
+  padding-inline: 0.875rem;
+}
+
+.hero-actions a:first-child {
   flex: 1 1 auto;
-}
-
-.hero-reasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem 1.5rem;
-  margin-top: clamp(1.125rem, 3svh, 1.75rem);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.hero-reasons li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* A factura electrónica tem a linha só para si. */
-.hero-reasons li:first-child {
-  flex-basis: 100%;
 }
 
 .agt-mark {
@@ -158,88 +147,247 @@
   letter-spacing: 0.03em;
 }
 
-/* ---------- Folha ---------- */
+/* ---------- O aluno ---------- */
 
-.hero-paper {
+/* Os cortes da fotografia, à direita e em baixo, ficam atrás da folha. */
+.hero-student {
   position: relative;
-  padding: 4rem var(--page-gutter) 8rem;
+  justify-self: end;
+  width: min(82vw, 23.5rem);
+  margin: 0.5rem -0.875rem -3.25rem 0;
 }
 
-.hero-sheet {
+.hero-student img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(-0.75rem 0.75rem 1.25rem rgb(122 60 0 / 0.35));
+}
+
+.hero-answer {
+  position: absolute;
+  top: 17%;
+  right: 83%;
+  padding: 0.4em 0.8em 0.46em;
+  border-radius: 0.85em 0.85em 0.15em 0.85em;
+  background: var(--sc-ink-primary);
+  color: #fff;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transform-origin: 100% 100%;
+  translate: calc(var(--x) * 22px) calc(var(--y) * 14px);
+}
+
+/* ---------- O avião ---------- */
+
+.hero-flight {
   position: absolute;
   inset: 0;
-  filter: drop-shadow(0 -6px 14px rgb(122 60 0 / 0.3));
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  translate: calc(var(--x) * -26px) calc(var(--y) * -18px);
+}
+
+.hero-flight-trail {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-dasharray: 1 2;
+}
+
+.hero-plane {
+  offset-path: var(--flight);
+  offset-distance: 100%;
+}
+
+/* ---------- Folha ---------- */
+
+/* Uma só folha em L: à direita do aluno e por baixo de tudo. Sobra em cima e à
+   esquerda, para as pontas não se verem quando ela entra. */
+.hero-sheet {
+  position: absolute;
+  inset: calc(var(--strip) * -1) 0 0 calc(var(--sheet) * -1);
+  z-index: 1;
+  filter: drop-shadow(-0.25rem -0.25rem 0.75rem rgb(122 60 0 / 0.35));
+  pointer-events: none;
 }
 
 .hero-sheet > div {
-  --torn: var(--torn-top);
+  --left: var(--torn-left);
+  --top: var(--torn-top);
   position: absolute;
   inset: 0;
   background-color: var(--paper);
   background-image:
+    linear-gradient(transparent calc(100% - 4rem), #fff),
     linear-gradient(var(--paper-line) 1.5px, transparent 1.5px),
     linear-gradient(90deg, var(--paper-line) 1.5px, transparent 1.5px);
-  background-size: 34px 34px;
+  background-size:
+    auto,
+    34px 34px,
+    34px 34px;
   mask:
-    var(--torn) 0 0 / 930px 44px repeat-x,
-    linear-gradient(#000 0 0) 0 43px / 100% 100% no-repeat;
+    var(--left) right calc(var(--sheet) - 44px) top 0 / 44px 930px repeat-y,
+    linear-gradient(#000 0 0) 100% 0 / calc(var(--sheet) - 43px) 100% no-repeat,
+    var(--top) left 0 bottom calc(var(--strip) - 44px) / 930px 44px repeat-x,
+    linear-gradient(#000 0 0) 0 100% / 100% calc(var(--strip) - 43px) no-repeat;
 }
 
 .hero-sheet > div:first-child {
-  --torn: var(--torn-top-edge);
+  --left: var(--torn-left-edge);
+  --top: var(--torn-top-edge);
   background: #f1e7da;
 }
 
-/* ---------- Ecrãs largos: a folha passa para o lado ---------- */
+.hero-doodles {
+  display: none;
+  position: absolute;
+  top: calc(var(--header-height) + var(--strip));
+  right: 1.75rem;
+  bottom: calc(var(--strip) + 0.5rem);
+  width: calc(var(--sheet) - 5.5rem);
+  height: auto;
+  fill: none;
+  stroke: var(--sc-ink-primary);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.2;
+}
+
+.hero-doodles path {
+  stroke-dasharray: 1 2;
+}
+
+/* ---------- As três certezas ---------- */
+
+.hero-facts {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--strip);
+  padding: 2.25rem var(--page-gutter) 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+}
+
+.hero-facts .agt-mark {
+  margin-left: 0.25rem;
+  vertical-align: 0.14em;
+}
+
+/* O quadrado da chamada, já com o visto. */
+.hero-facts svg {
+  flex: none;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.5rem;
+  background: var(--sc-brand);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-facts path {
+  stroke-dasharray: 1 2;
+}
+
+/* ---------- Ecrãs largos: a folha passa também para o lado ---------- */
 
 @media (min-width: 40rem) {
-  .hero {
-    --title: min(19vw, 9.5rem);
+  .hero-actions a {
+    padding-inline: 1.5rem;
   }
 
-  .hero-actions a {
+  .hero-actions a:first-child {
     flex: 0 0 auto;
   }
+}
 
-  .hero-paper {
-    padding-bottom: 5.5rem;
+@media (min-width: 48rem) {
+  .hero {
+    --title: min(10vw, 15.8svh, 11.5rem);
+    --strip: 7.5rem;
+    --sheet: 2.75rem;
+
+    grid-template: minmax(0, 1fr) auto / 100%;
+    min-height: clamp(38rem, min(100svh, 90vw), 68rem);
+  }
+
+  .hero-copy {
+    align-self: center;
+    padding-block: var(--header-height) 1.25rem;
+  }
+
+  .hero-text {
+    max-width: min(27rem, 47vw);
+  }
+
+  /* Num ecrã baixo não encolhe: fica mais cortado em baixo. */
+  .hero-student {
+    position: absolute;
+    top: var(--header-height);
+    right: calc(var(--sheet) - 2.875rem);
+    width: auto;
+    height: max(100% - var(--header-height) - var(--strip) + 3.25rem, 37.5rem);
+    margin: 0;
+  }
+
+  .hero-student img {
+    width: auto;
+    height: 100%;
+  }
+
+  .hero-facts {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 
 @media (min-width: 64rem) {
   .hero {
-    --title: min(9.1vw, 15.2svh, 10.25rem);
+    --sheet: 3.5rem;
+  }
+}
 
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: max(39rem, 100svh);
+/* A folha chega até ao botão do cabeçalho e traz o aluno para o meio. */
+@media (min-width: 80rem) {
+  .hero {
+    --sheet: calc(var(--page-gutter) + 14rem);
   }
 
-  .hero-copy {
-    align-self: center;
-    padding: calc(var(--header-space) + 1.25rem) 2rem 1.25rem var(--page-gutter);
+  .hero-doodles {
+    display: block;
   }
+}
 
-  .hero-paper {
-    display: flex;
-    align-items: center;
-    padding: calc(var(--header-space) + 1.5rem) var(--page-gutter) 2rem 0;
+/* Com muita largura, o título já ocupa esse lugar: a folha fica na margem. */
+@media (min-width: 105rem) {
+  .hero {
+    --sheet: calc(var(--page-gutter) - 1.5rem);
   }
+}
 
-  .hero-sheet {
-    left: 0.5rem;
-    filter: drop-shadow(-6px 0 14px rgb(122 60 0 / 0.3));
-  }
-
-  .hero-sheet > div {
-    --torn: var(--torn-left);
-    mask:
-      var(--torn) 0 0 / 44px 930px repeat-y,
-      linear-gradient(#000 0 0) 43px 0 / 100% 100% no-repeat;
-  }
-
-  .hero-sheet > div:first-child {
-    --torn: var(--torn-left-edge);
+@media (min-width: 105rem) and (max-width: 117.99rem) {
+  .hero-doodles {
+    display: none;
   }
 }
 
@@ -264,17 +412,102 @@
   .hero-label {
     animation: hero-stamp 0.5s 0.72s var(--spring) backwards;
   }
-  .hero-text > * {
+  .hero-text {
     animation: hero-fade-up 0.65s 0.45s var(--ease-out) backwards;
   }
-  .hero-actions {
-    animation-delay: 0.58s;
-  }
-  .hero-reasons {
-    animation-delay: 0.71s;
+  .hero-copy .hero-actions {
+    animation: hero-fade-up 0.65s 0.58s var(--ease-out) backwards;
   }
   .hero-sheet {
-    animation: hero-paper-in 0.8s 0.6s var(--ease-out) backwards;
+    animation: hero-sheet-in 0.8s 0.35s var(--ease-out) backwards;
+  }
+  .hero-student {
+    animation: hero-run 0.95s 0.85s cubic-bezier(0.22, 0.9, 0.3, 1.04) backwards;
+  }
+  .hero-student img {
+    animation: hero-steps 0.95s 0.85s backwards;
+  }
+  .hero-answer {
+    animation: hero-pop 0.45s 1.5s var(--spring) backwards;
+  }
+  .hero-flight-trail {
+    animation: hero-trail 1.5s 1.2s var(--flight-ease) backwards;
+  }
+  .hero-plane {
+    animation: hero-fly 1.5s 1.2s var(--flight-ease) backwards;
+  }
+  .hero-doodles path {
+    animation: hero-tick 0.5s calc(1s + var(--i) * 0.13s) ease-in-out backwards;
+  }
+  .hero-facts li {
+    animation: hero-fade-up 0.6s calc(0.8s + var(--i) * 0.1s) var(--ease-out) backwards;
+  }
+  .hero-facts path {
+    animation: hero-tick 0.3s calc(1.6s + var(--i) * 0.22s) ease-out backwards;
+  }
+}
+
+/* Arranca fora do ecrã, tapado pela folha. */
+@keyframes hero-run {
+  from {
+    transform: translateX(calc(100% + var(--sheet)));
+  }
+}
+
+/* Passadas: sobe e assenta, cada vez menos. */
+@keyframes hero-steps {
+  0% {
+    transform: rotate(-5deg);
+  }
+  28% {
+    transform: translateY(-5%) rotate(-3deg);
+  }
+  52% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  74% {
+    transform: translateY(-2%) rotate(0deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes hero-fly {
+  from {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes hero-trail {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes hero-tick {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+}
+
+@keyframes hero-sheet-in {
+  from {
+    transform: translateY(var(--strip));
+  }
+}
+
+@media (min-width: 48rem) {
+  @keyframes hero-sheet-in {
+    from {
+      transform: translate(var(--sheet), var(--strip));
+    }
   }
 }
 
@@ -341,19 +574,5 @@
   from {
     transform: translateY(1.5rem);
     opacity: 0;
-  }
-}
-
-@keyframes hero-paper-in {
-  from {
-    transform: translateY(60vh);
-  }
-}
-
-@media (min-width: 64rem) {
-  @keyframes hero-paper-in {
-    from {
-      transform: translateX(60vw);
-    }
   }
 }
