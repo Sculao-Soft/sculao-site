@@ -20,8 +20,6 @@ npm run dev     # http://localhost:3001 (a 3000 é do sculao2)
 1. Defina `NEXT_PUBLIC_SITE_URL` no alojamento (ver `.env.example`). Sem ela, as páginas saem com `noindex`.
 2. Corra `npm run build` e publique a pasta `out/`.
 
-**Antes de publicar:** a fotografia do aluno do hero (`menino.webp`) foi recortada de um modelo cuja licença não inclui a imagem. Compre a licença dessa fotografia ou troque o ficheiro por uma nossa, com fundo transparente. O corte à direita e em baixo fica sempre tapado pela folha.
-
 Não há servidor: nada de formulários, cookies, redireccionamentos ou `next/image` com optimização.
 
 ## Pastas
@@ -63,6 +61,7 @@ src/
 - **O menu** vem de `site.nav`: cada `id` é o de uma secção. O cabeçalho não tem fundo: `tone="hero"` põe-no por cima do laranja.
 - **Animação:** [Motion](https://motion.dev), com `Reveal` e `RiseTitle`. A entrada do hero é toda em CSS, para não esperar pelo JavaScript; os tempos estão no topo de `hero.css`. Com menos movimento pedido no aparelho, as coisas só aparecem; sem JavaScript, está tudo à vista.
 - **A folha do hero** é uma só, em L. `--sheet` é a largura à direita e `--strip` a altura em baixo.
+- **O aluno do hero** (`menino.webp`) é inventado, gerado por IA. A folha tapa sempre os cortes da imagem, à direita e em baixo. Se a trocar por outra de largura diferente, acerte `.hero-answer` e o voo em `PaperPlane`.
 - **O gráfico do painel** é desenhado por cima do ecrã capturado, a partir de `painel-colunas.json`.
 - **AGT:** quando houver número de validação, escreva-o em `site.agtValidation` e ele aparece na secção da factura.
 

@@ -37,7 +37,7 @@ export function Hero() {
             Pedir demonstração
           </LinkButton>
           <LinkButton variant="outline" href="#funcionalidades">
-            <span className="max-sm:sr-only">Ver o que faz</span>
+            <span className="max-lg:sr-only">Ver o que faz</span>
             <Icon name="arrowDown" />
           </LinkButton>
         </div>
@@ -50,7 +50,7 @@ export function Hero() {
           src={menino.src}
           width={menino.width}
           height={menino.height}
-          alt="Aluno a correr e a sorrir, de mochila às costas."
+          alt="Aluno de bata branca a correr e a sorrir, de mochila às costas."
           fetchPriority="high"
         />
         <span className="hero-answer" aria-hidden="true">
