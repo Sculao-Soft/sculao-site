@@ -43,9 +43,13 @@
   z-index: 2;
   display: grid;
   grid-template-columns: var(--bar-columns);
-  height: var(--bar);
+  /* A barra passa 4 px por cima da folha e o papel acaba 1 px antes dos
+     separadores. Encostados, via-se um fio entre o separador aberto e a folha
+     nos ecrãs a 125% e a 150%. */
+  height: calc(var(--bar) + 4px);
+  margin-bottom: -4px;
   padding-inline: var(--page-gutter);
-  background: var(--paper);
+  background: linear-gradient(var(--paper) 0 0) 0 0 / 100% calc(100% - 1px) no-repeat;
 }
 
 .day-bar ol {
@@ -803,15 +807,19 @@
   position: absolute;
   display: grid;
   justify-items: center;
-  gap: 0.25rem;
   color: var(--sc-ink-primary);
-  /* O fundo esconde a linha atrás do nome. */
-  padding-block: 0.25rem;
-  background: #fff;
+  padding-top: 0.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   translate: -50% -50%;
+}
+
+/* O fundo esconde a linha atrás do nome. No nó inteiro, deixava à volta um
+   fio da cor da fotografia nos ecrãs a 100% e a 125%. */
+.network-name {
+  padding: 0.25rem;
+  background: #fff;
 }
 
 .network-photo {
@@ -833,6 +841,7 @@
   width: 4.75rem;
   padding: 0.375rem;
   border-radius: 50%;
+  background: #fff;
 }
 
 .network-main svg {
@@ -840,8 +849,8 @@
   height: auto;
 }
 
-.network-agt {
-  padding: 0.5rem;
+.network-agt .network-name {
+  padding-inline: 0.875rem;
 }
 
 .network-agt .agt-mark {

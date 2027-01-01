@@ -89,7 +89,7 @@ export function SchoolNetwork() {
         {ROOMS.map(({ name, who, ...place }) => (
           <p key={name} className="network-node" style={at(place)}>
             <Portrait who={who} />
-            {name}
+            <span className="network-name">{name}</span>
           </p>
         ))}
         <p className="network-node network-main" style={at(MAIN)}>
@@ -97,7 +97,7 @@ export function SchoolNetwork() {
         </p>
         <p className="network-node network-agt" style={at(AGT)}>
           <AgtMark />
-          {online ? "Ligada" : "À espera"}
+          <span className="network-name">{online ? "Ligada" : "À espera"}</span>
         </p>
       </div>
     </div>

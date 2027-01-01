@@ -23,7 +23,8 @@ export function RiseTitle({ text, label }: RiseTitleProps) {
             <span className="section-word">
               <m.span
                 data-reveal
-                variants={{ hidden: { y: "110%" }, shown: { y: 0 } }}
+                // Menos do que isto deixa as pintas dos «i» à vista antes de subir.
+                variants={{ hidden: { y: "130%" }, shown: { y: 0 } }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               >
                 {word}

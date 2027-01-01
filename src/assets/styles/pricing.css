@@ -17,7 +17,7 @@
   color: #cfcdd6;
   mask:
     var(--torn-top) 0 0 / 930px 44px repeat-x,
-    linear-gradient(#000 0 0) 0 43px / 100% 100% no-repeat;
+    linear-gradient(#000 0 0) 0 41px / 100% 100% no-repeat;
 }
 
 .pricing h2,

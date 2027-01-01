@@ -151,7 +151,7 @@
   color: var(--sc-ink-primary);
   mask:
     var(--torn-top) 0 0 / 930px 44px repeat-x,
-    linear-gradient(#000 0 0) 0 43px / 100% 100% no-repeat;
+    linear-gradient(#000 0 0) 0 41px / 100% 100% no-repeat;
 }
 
 .cta-title {
@@ -318,6 +318,9 @@
 /* ---------- Rodapé ---------- */
 
 .site-footer {
+  /* Tapa a aresta do fecho: a 175%, via-se entre os dois uma linha clara. */
+  position: relative;
+  margin-top: -1px;
   display: grid;
   gap: 1.5rem;
   padding: 2.5rem var(--page-gutter);

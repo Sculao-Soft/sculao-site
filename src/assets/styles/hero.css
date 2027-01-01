@@ -230,9 +230,9 @@
   background-size: 34px 34px;
   mask:
     var(--left) right calc(var(--sheet) - 44px) top 0 / 44px 930px repeat-y,
-    linear-gradient(#000 0 0) 100% 0 / calc(var(--sheet) - 43px) 100% no-repeat,
+    linear-gradient(#000 0 0) 100% 0 / calc(var(--sheet) - 41px) 100% no-repeat,
     var(--top) left 0 bottom calc(var(--strip) - 44px) / 930px 44px repeat-x,
-    linear-gradient(#000 0 0) 0 100% / 100% calc(var(--strip) - 43px) no-repeat;
+    linear-gradient(#000 0 0) 0 100% / 100% calc(var(--strip) - 41px) no-repeat;
 }
 
 .hero-sheet > div:first-child {
