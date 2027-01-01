@@ -35,17 +35,12 @@
   margin: 0.24em 0 0 -0.04em;
   padding: 0.16em 0.34em 0.22em;
   border-radius: 0.2em;
-  background: var(--sc-ink-primary);
-  color: #fff;
+  background: var(--sc-brand);
+  color: var(--sc-ink-primary);
   font-size: 0.82em;
   font-weight: 600;
   line-height: 1.05;
   rotate: -3deg;
-}
-
-.section-label-brand {
-  background: var(--sc-brand);
-  color: var(--sc-ink-primary);
 }
 
 .section-lead {
@@ -216,7 +211,7 @@
   --ball: 118%;
   --ball-bottom: 8%;
   --answer-top: -1%;
-  --answer-right: 66%;
+  --answer-right: min(66%, 52cqw + 1.75rem);
   top: 0;
   bottom: auto;
 }
@@ -372,6 +367,10 @@
   .cta-copy {
     align-self: center;
     padding-bottom: 4rem;
+  }
+
+  .cta-title {
+    font-size: min(11.5vw, 9.5rem);
   }
 
   .cta-stage {

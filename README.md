@@ -20,46 +20,56 @@ npm run dev     # http://localhost:3001 (a 3000 é do sculao2)
 1. Defina `NEXT_PUBLIC_SITE_URL` no alojamento (ver `.env.example`). Sem ela, as páginas saem com `noindex`.
 2. Corra `npm run build` e publique a pasta `out/`.
 
-Não há servidor: nada de formulários, cookies, redireccionamentos ou `next/image` com optimização.
+Não há servidor: nada de cookies, redireccionamentos ou `next/image` com optimização. O formulário do fecho não envia nada: escreve a mensagem e abre o WhatsApp.
 
 ## Pastas
 
 ```
 src/
   app/                 páginas, ícones, imagem de partilha, robots e sitemap
-  assets/images/hero/  pessoas e ecrãs do sistema, com alunos fictícios
+  assets/fonts/        a letra de quem escreve à mão (Playwrite PT, só os caracteres usados)
+  assets/images/hero/  o aluno do hero
+  assets/images/dia/   as pessoas do dia de aulas e o painel, com dados fictícios
   assets/styles/       cores e letra (`globals`) e um ficheiro por parte da página
-  components/brand/    símbolo e logótipo
-  components/home/     secções da página inicial, pela ordem de `app/page.tsx`
+  components/brand/    símbolo, logótipo, lápis e relógio
+  components/day/      o dia de aulas: a barra, as folhas e a parte viva de cada uma
+  components/home/     as outras secções da página inicial
   components/layout/   cabeçalho e rodapé
-  components/motion/   entradas ao descer a página
+  components/motion/   a entrada dos títulos
+  components/pricing/  os preços: a régua e a caderneta
   components/seo/      dados para os motores de pesquisa
-  components/ui/       ícones e botões
-  config/site.ts       textos, contactos e endereço
+  components/ui/       ícones, botões e pessoas
+  config/pricing.ts    os preços
+  config/site.ts       contactos, endereço e menu
   lib/                 funções de apoio
 ```
 
 ## Identidade
 
-- **Cores e letra** (Inter) são as da aplicação. Se mudarem lá, mudam em `globals.css`.
+- **Cores** e Inter são as da aplicação. Se mudarem lá, mudam em `globals.css`.
+- **Duas letras, duas vozes:** Inter é o que o sistema escreve; Playwrite (`--font-written`) é o que uma pessoa escreve à mão. Não troque uma pela outra.
 - **Laranja:** texto escuro por cima; branco só no título grande do hero, como nos posts. Para texto laranja sobre branco use `text-brand-text`.
 - **Ícones:** Hugeicons, sempre através de `Icon`.
 - **Uma página nova** precisa de `title`, `description` e `alternates.canonical`, e de entrar em `sitemap.ts`.
 
 ## Página inicial
 
+É uma conversa: cada secção abre com a pergunta de quem visita, num recado, e o título é a resposta.
+
 | Secção | O que responde |
 | :--- | :--- |
 | `Hero` | O que é, e as três certezas: AGT, sem internet, feito em Angola |
-| `Features` | O que faz para cada pessoa da escola (a chamada; textos em `roll.ts`) |
-| `DirectionPanel` | O que a direcção vê: o painel verdadeiro, com o gráfico |
-| `Invoicing` | Como sai a factura electrónica |
-| `HowItWorks` | Onde ficam os dados, o que precisa de internet e como se começa |
+| `EverydayQuestions` | O problema: as perguntas de todos os dias, espalhadas pela papelada |
+| `SchoolDay` | O que faz por cada pessoa: um dossier com uma folha por tempo (textos em `periods.ts`) |
+| `Pricing` | Quanto custa (valores em `config/pricing.ts`) |
 | `Questions` | As dúvidas que travam a decisão |
-| `CallToAction` | Mandar DEMO no WhatsApp |
+| `CallToAction` | O que acontece a seguir, e a ficha da escola |
 
 - **O menu** vem de `site.nav`: cada `id` é o de uma secção. O cabeçalho não tem fundo: `tone="hero"` põe-no por cima do laranja.
-- **Animação:** [Motion](https://motion.dev), com `Reveal` e `RiseTitle`. A entrada do hero é toda em CSS, para não esperar pelo JavaScript; os tempos estão no topo de `hero.css`. Com menos movimento pedido no aparelho, as coisas só aparecem; sem JavaScript, está tudo à vista.
+- **As folhas do dia** prendem ao alto do ecrã e a seguinte tapa-as, só a partir de 64rem de largura e 42rem de altura. O relógio lê a posição da página em `useSchoolClock`.
+- **As pessoas** são inventadas, geradas por IA. Cada secção diz onde ficam, nas variáveis de `.person` (`day.css`). O corte de baixo tem de ficar sempre atrás de alguma coisa.
+- **Preços:** mudam só em `config/pricing.ts`. A secção, as perguntas e os dados para os motores de pesquisa lêem-nos daí.
+- **Animação:** [Motion](https://motion.dev). Cada peça mexe-se por uma razão: o lápis escreve, a factura sai, o carimbo cai. Não há entradas genéricas. A entrada do hero é toda em CSS, para não esperar pelo JavaScript; os tempos estão no topo de `hero.css`. Com menos movimento pedido no aparelho, as coisas só aparecem; sem JavaScript, está tudo à vista.
 - **A folha do hero** é uma só, em L. `--sheet` é a largura à direita e `--strip` a altura em baixo.
 - **O aluno do hero** (`menino.webp`) é inventado, gerado por IA. A folha tapa sempre os cortes da imagem, à direita e em baixo. Se a trocar por outra de largura diferente, acerte `.hero-answer` e o voo em `PaperPlane`.
 - **O gráfico do painel** é desenhado por cima do ecrã capturado, a partir de `painel-colunas.json`.

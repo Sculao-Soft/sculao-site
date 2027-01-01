@@ -1,8 +1,8 @@
 "use client";
 
 import type { FocusEvent, ReactNode } from "react";
-import * as m from "motion/react-m";
 import { Icon } from "@/components/ui/Icon";
+import { Person } from "@/components/ui/Person";
 import type { Period } from "./periods";
 
 interface SheetProps {
@@ -51,26 +51,7 @@ export function Sheet({ period, children }: SheetProps) {
         </div>
         <div className="sheet-stage">
           {person && (
-            <div className="person">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={person.photo.src}
-                width={person.photo.width}
-                height={person.photo.height}
-                alt={person.alt}
-                loading="lazy"
-              />
-              <m.p
-                data-reveal
-                className="answer"
-                initial={{ opacity: 0, scale: 1.5, rotate: 8 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                viewport={{ once: true, margin: "0px 0px -45% 0px" }}
-                transition={{ type: "spring", stiffness: 260, damping: 19 }}
-              >
-                {person.answer}
-              </m.p>
-            </div>
+            <Person photo={person.photo} alt={person.alt} answer={person.answer} />
           )}
           {children}
         </div>

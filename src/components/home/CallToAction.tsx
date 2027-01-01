@@ -2,9 +2,9 @@
 
 import { useRef } from "react";
 import { useInView } from "motion/react";
-import * as m from "motion/react-m";
 import pupil from "@/assets/images/dia/aluna.webp";
 import { BallLetter } from "@/components/brand/BallLetter";
+import { Person } from "@/components/ui/Person";
 import { site } from "@/config/site";
 import { demoUrl } from "@/lib/whatsapp";
 import { SchoolRecord } from "./SchoolRecord";
@@ -44,26 +44,11 @@ export function CallToAction() {
       </div>
 
       <div className="cta-stage">
-        <div className="person">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={pupil.src}
-            width={pupil.width}
-            height={pupil.height}
-            alt="A Ana, de bata branca e mochila, a acenar."
-            loading="lazy"
-          />
-          <m.p
-            data-reveal
-            className="answer"
-            initial={{ opacity: 0, scale: 1.5, rotate: 8 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-            transition={{ type: "spring", stiffness: 260, damping: 19 }}
-          >
-            Até amanhã!
-          </m.p>
-        </div>
+        <Person
+          photo={pupil}
+          alt="A Ana, de bata branca e mochila, a acenar."
+          answer="Até amanhã!"
+        />
         <SchoolRecord />
       </div>
     </section>

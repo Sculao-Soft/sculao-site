@@ -319,7 +319,7 @@
   --ball: 122%;
   --ball-bottom: -8%;
   --answer-top: 3%;
-  --answer-left: 76%;
+  --answer-left: min(76%, 58cqw - 3rem);
 }
 
 [data-period="sala"] .person {
@@ -412,6 +412,7 @@
 
 .record-copies li {
   display: grid;
+  align-content: start;
   padding: 0.5rem 0.75rem 0.625rem;
   border-radius: 0.25rem;
   background: #fff;
@@ -976,6 +977,33 @@
   width: 96cqw;
 }
 
+/* ---------- Telemóveis estreitos ---------- */
+
+@media (max-width: 23.99rem) {
+  .day-bar ol {
+    gap: 0.125rem;
+  }
+
+  [data-period="tesouraria"] .person {
+    --person-x: 38cqw;
+    --answer-left: min(76%, 62cqw - 3rem);
+  }
+
+  /* A média sobe para o lado do nome. */
+  .marks-ana {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .marks-ana > p:first-child {
+    grid-column: auto;
+  }
+
+  .marks-ana .marks-average {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+}
+
 /* ---------- Ecrãs maiores ---------- */
 
 @media (min-width: 40rem) {
@@ -1122,21 +1150,6 @@
     width: 70cqw;
   }
 
-  /* Com largura, a Ana usa as mesmas colunas dos colegas. */
-  .marks-head,
-  .marks-row {
-    grid-template-columns: 1fr 7.25rem 7.25rem 3.25rem;
-    gap: 0 0.5rem;
-  }
-
-  .marks-ana > p:first-child {
-    grid-column: auto;
-  }
-
-  .marks-stepper {
-    grid-template-columns: 2.5rem 1fr 2.5rem;
-  }
-
   [data-period="direccao"] .person {
     --person-height: 77cqh;
     --person-bottom: 18cqh;
@@ -1159,9 +1172,40 @@
   }
 }
 
+@media (min-width: 80rem) {
+  /* Com largura, a Ana usa as mesmas colunas dos colegas. */
+  .marks-head,
+  .marks-row {
+    grid-template-columns: 1fr 7.25rem 7.25rem 3.25rem;
+    gap: 0 0.5rem;
+  }
+
+  .marks-ana > p:first-child {
+    grid-column: auto;
+  }
+
+  .marks-stepper {
+    grid-template-columns: 2.5rem 1fr 2.5rem;
+  }
+}
+
 @media (min-width: 64rem) and (max-width: 79.99rem) {
   .day-slot {
     display: none;
+  }
+
+  /* O cartão da AGT cabe ao lado do talão, sem lhe tapar o total. */
+  .desk {
+    --printer-x: 31cqw;
+  }
+
+  [data-period="tesouraria"] .person {
+    --person-x: 29cqw;
+  }
+
+  .desk-side {
+    right: -2.5rem;
+    width: 14rem;
   }
 }
 

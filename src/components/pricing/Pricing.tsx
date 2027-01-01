@@ -7,6 +7,7 @@ import treasurer from "@/assets/images/dia/tesoureiro-admirado.webp";
 import { RiseTitle } from "@/components/motion/RiseTitle";
 import { Icon } from "@/components/ui/Icon";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { Person } from "@/components/ui/Person";
 import { monthlyPrice, pricing, thousands } from "@/config/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { FeeBooklet } from "./FeeBooklet";
@@ -56,11 +57,7 @@ export function Pricing() {
     <section id="precos" className="section pricing">
       <div className="pricing-copy">
         <p className="note">Quanto custa o Sculão?</p>
-        <RiseTitle
-          text="A escola também paga propina."
-          label="A nossa é pequena."
-          tone="brand"
-        />
+        <RiseTitle text="A escola também paga propina." label="A nossa é pequena." />
         <p className="section-lead">
           Sem planos nem módulos: o preço só depende dos alunos.
         </p>
@@ -134,26 +131,11 @@ export function Pricing() {
       </div>
 
       <div ref={bookletRef} className="pricing-stage">
-        <div className="person">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={treasurer.src}
-            width={treasurer.width}
-            height={treasurer.height}
-            alt="O tesoureiro, espantado com o preço, de mão no peito."
-            loading="lazy"
-          />
-          <m.p
-            data-reveal
-            className="answer"
-            initial={{ opacity: 0, scale: 1.5, rotate: 8 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: true, margin: "0px 0px -35% 0px" }}
-            transition={{ type: "spring", stiffness: 260, damping: 19 }}
-          >
-            Só isto?
-          </m.p>
-        </div>
+        <Person
+          photo={treasurer}
+          alt="O tesoureiro, espantado com o preço, de mão no peito."
+          answer="Só isto?"
+        />
         <FeeBooklet students={students} monthly={monthly} yearly={yearly} seen={seen} />
       </div>
 
