@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SCULÃO — Site público
+   As cores, a letra e os nomes são os da aplicação (sculao2,
+   src/assets/styles/globals.css). Se mudar uma cor lá, mude-a aqui.
+   ========================================================================== */
+
+:root {
+  /* Marca */
+  --sc-brand: #ff9418;
+  --sc-brand-light: #ffb868;
+  --sc-brand-mid: #ff9b26;
+  --sc-brand-end: #f5820d;
+  --sc-brand-hover: #e6810d;
+  --sc-brand-soft: #fff4e6;
+  /* Só do site: laranja escuro que se lê em texto pequeno sobre branco (5,6:1) */
+  --sc-brand-text: #a35200;
+
+  /* Superfícies */
+  --sc-bg-canvas: #ffffff;
+  --sc-bg-chrome: #f4f4f4;
+  --sc-bg-subtle: #f7f7f8;
+
+  /* Tinta */
+  --sc-ink-primary: #151419;
+  --sc-ink-body: #1b1b1d;
+  --sc-ink-secondary: #575759;
+  --sc-ink-inverse: #ffffff;
+
+  /* Linhas */
+  --sc-border-chrome: #e4e4e4;
+  --sc-border-default: #dcdce0;
+
+  /* Mosaico da página de entrada */
+  --sc-mosaic-peach: #ffd09a;
+  --sc-mosaic-blue: #d2e2fa;
+  --sc-mosaic-pink: #f9d2e6;
+  --sc-mosaic-mint: #dbeae5;
+  --sc-mosaic-snow: #efefef;
+}
+
+@theme inline {
+  --color-brand: var(--sc-brand);
+  --color-brand-light: var(--sc-brand-light);
+  --color-brand-mid: var(--sc-brand-mid);
+  --color-brand-end: var(--sc-brand-end);
+  --color-brand-hover: var(--sc-brand-hover);
+  --color-brand-soft: var(--sc-brand-soft);
+  --color-brand-text: var(--sc-brand-text);
+
+  --color-surface-canvas: var(--sc-bg-canvas);
+  --color-surface-chrome: var(--sc-bg-chrome);
+  --color-surface-subtle: var(--sc-bg-subtle);
+
+  --color-ink-primary: var(--sc-ink-primary);
+  --color-ink-body: var(--sc-ink-body);
+  --color-ink-secondary: var(--sc-ink-secondary);
+  --color-ink-inverse: var(--sc-ink-inverse);
+
+  --color-border-chrome: var(--sc-border-chrome);
+  --color-border-default: var(--sc-border-default);
+
+  --color-mosaic-peach: var(--sc-mosaic-peach);
+  --color-mosaic-blue: var(--sc-mosaic-blue);
+  --color-mosaic-pink: var(--sc-mosaic-pink);
+  --color-mosaic-mint: var(--sc-mosaic-mint);
+  --color-mosaic-snow: var(--sc-mosaic-snow);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--sc-bg-canvas);
+    color: var(--sc-ink-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--sc-ink-primary);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sc-ink-primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--sc-brand-soft);
+    color: var(--sc-brand-text);
+  }
+}

@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { StructuredData } from "@/components/seo/StructuredData";
+import { site } from "@/config/site";
+import "@/assets/styles/globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    locale: site.locale,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: site.indexable, follow: site.indexable },
+  // Os números no texto já têm a sua ligação para o WhatsApp.
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang={site.lang} className={`${inter.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col font-sans">
+        <SiteHeader />
+        <main className="flex flex-1 flex-col">{children}</main>
+        <SiteFooter />
+        <StructuredData />
+      </body>
+    </html>
+  );
+}
