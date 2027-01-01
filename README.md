@@ -78,6 +78,7 @@ src/
 
 ## O que não escrever
 
+
 - "Certificado pela AGT", sem o número de validação confirmado e à vista.
 - Nomes de escolas clientes sem autorização escrita, ou dados reais de alunos.
 - "Certificados oficiais" ou "pautas oficiais".
