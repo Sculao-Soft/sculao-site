@@ -27,8 +27,10 @@ Não há servidor: nada de formulários, cookies, redireccionamentos ou `next/im
 ```
 src/
   app/                 páginas, ícones, imagem de partilha, robots e sitemap
-  assets/styles/       cores e letra
-  components/brand/    símbolo, logótipo e mosaico
+  assets/images/hero/  pessoas e ecrãs do sistema, com alunos fictícios
+  assets/styles/       cores, letra e animações do hero
+  components/brand/    símbolo e logótipo
+  components/home/     hero da página inicial
   components/layout/   cabeçalho e rodapé
   components/seo/      dados para os motores de pesquisa
   components/ui/       ícones e botões
@@ -39,9 +41,13 @@ src/
 ## Identidade
 
 - **Cores e letra** (Inter) são as da aplicação. Se mudarem lá, mudam em `globals.css`.
-- **Laranja:** texto escuro por cima. Para texto laranja sobre branco use `text-brand-text`.
+- **Laranja:** texto escuro por cima; branco só no título grande do hero, como nos posts. Para texto laranja sobre branco use `text-brand-text`.
 - **Ícones:** Hugeicons, sempre através de `Icon`.
 - **Uma página nova** precisa de `title`, `description` e `alternates.canonical`, e de entrar em `sitemap.ts`.
+
+## Hero
+
+É uma chamada, como no motion de Ano Novo: cada pessoa levanta-se, responde e mostra o seu ecrã. Os nomes, as respostas e as imagens estão em `components/home/roll.ts`; os tempos, em `useRollCall.ts` e `hero.css`.
 
 ## O que não escrever
 

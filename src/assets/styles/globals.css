@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./torn-paper.css";
+@import "./hero.css";
 
 /* ==========================================================================
    SCULÃO — Site público
@@ -27,6 +29,9 @@
   --sc-ink-body: #1b1b1d;
   --sc-ink-secondary: #575759;
   --sc-ink-inverse: #ffffff;
+
+  /* Margem lateral das páginas */
+  --page-gutter: clamp(1.25rem, 5vw, 7.5rem);
 
   /* Linhas */
   --sc-border-chrome: #e4e4e4;

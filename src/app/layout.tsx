@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { site } from "@/config/site";
 import "@/assets/styles/globals.css";
@@ -38,9 +37,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={site.lang} className={`${inter.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col font-sans">
-        <SiteHeader />
-        <main className="flex flex-1 flex-col">{children}</main>
+      <body className="relative flex min-h-dvh flex-col font-sans">
+        {children}
         <SiteFooter />
         <StructuredData />
       </body>

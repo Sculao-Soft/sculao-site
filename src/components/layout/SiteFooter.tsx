@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 export function SiteFooter() {
   return (
     <footer className="border-t border-border-chrome">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-5 text-[14px] text-ink-secondary sm:px-8">
+      <div className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 px-(--page-gutter) py-5 text-[14px] text-ink-secondary">
         <p>{site.name}. Feito em Angola.</p>
         <a
           href={site.social.tiktok}
