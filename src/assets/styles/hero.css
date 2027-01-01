@@ -392,7 +392,7 @@
 
   .hero-pin {
     bottom: calc(var(--strip) + 9rem);
-    left: 47%;
+    left: 49.5%;
   }
 
   .hero-pin + .hero-pin {
