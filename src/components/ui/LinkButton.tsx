@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 
 const VARIANTS = {
   ink: "bg-ink-primary text-ink-inverse hover:bg-[#35333b]",
+  brand: "bg-brand text-ink-primary hover:bg-brand-light",
   outline:
     "border-2 border-ink-primary text-ink-primary hover:bg-ink-primary hover:text-ink-inverse",
 } as const;

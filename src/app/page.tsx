@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { SchoolDay } from "@/components/day/SchoolDay";
 import { CallToAction } from "@/components/home/CallToAction";
 import { EverydayQuestions } from "@/components/home/EverydayQuestions";
 import { Hero } from "@/components/home/Hero";
 import { Questions } from "@/components/home/Questions";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SchoolDay } from "@/components/day/SchoolDay";
+import { Pricing } from "@/components/pricing/Pricing";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -21,6 +22,7 @@ export default function HomePage() {
         <Hero />
         <EverydayQuestions />
         <SchoolDay />
+        <Pricing />
         <Questions />
         <CallToAction />
       </main>
