@@ -1,7 +1,7 @@
 import { RiseTitle } from "@/components/motion/RiseTitle";
 import { Icon } from "@/components/ui/Icon";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { LAST_TIER, pricing, thousands } from "@/config/pricing";
+import { kwanzas, LAST_TIER, pricing, thousands } from "@/config/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const QUESTIONS = [
@@ -22,7 +22,7 @@ const QUESTIONS = [
   },
   {
     question: "Quanto custa?",
-    answer: `De ${thousands(pricing.tiers[0].monthly)} a ${thousands(LAST_TIER.monthly)} Kz por mês, conforme o número de alunos, com tudo incluído. A instalação, a formação e a passagem dos dados antigos são à parte e combinam-se antes de começar.`,
+    answer: `De ${thousands(pricing.tiers[0].monthly)} a ${kwanzas(LAST_TIER.monthly)} por mês, conforme o número de alunos, com tudo incluído. A instalação, a formação e a passagem dos dados antigos são à parte e combinam-se antes de começar.`,
   },
   {
     question: "Já uso outro sistema. Tenho de começar do zero?",

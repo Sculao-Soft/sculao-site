@@ -39,6 +39,9 @@ export function SiteHeader({ tone = "page" }: SiteHeaderProps) {
 
   return (
     <header className="site-header" data-tone={tone}>
+      <a href="#conteudo" className="skip-link">
+        Saltar para o conteúdo
+      </a>
       <div className="site-bar">
         <Link href="/" className="inline-flex min-h-11 items-center">
           <Logo tone={tone === "hero" ? "mono" : "color"} />

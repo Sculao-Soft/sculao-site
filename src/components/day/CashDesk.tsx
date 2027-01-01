@@ -22,16 +22,17 @@ const PRINT = 1.3;
 
 /** O balcão: o visitante recebe uma propina e a factura-recibo sai da impressora. */
 export function CashDesk() {
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.55 });
+  const printerRef = useRef<HTMLDivElement>(null);
+  // Espera que haja ecrã por baixo da impressora, para se ver o papel a sair.
+  const seen = useInView(printerRef, { once: true, margin: "0px 0px -35% 0px" });
   const [paid, setPaid] = useState(0);
   const month = MONTHS[paid % MONTHS.length];
 
   return (
-    <div ref={ref} className="desk">
+    <div className="desk">
       <div className="desk-front" aria-hidden="true" />
-      <div className="desk-printer" aria-hidden="true">
-        <i data-busy={seen} key={paid} />
+      <div ref={printerRef} className="desk-printer" aria-hidden="true">
+        <i />
       </div>
       <div className="desk-paper">
         <AnimatePresence initial={false}>

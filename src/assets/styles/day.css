@@ -160,6 +160,11 @@
   background-size: 34px 34px;
 }
 
+/* A barra presa não tapa o botão a que se chega com o teclado. */
+.sheet :is(button, input) {
+  scroll-margin-block: calc(var(--bar) + 1rem) 1rem;
+}
+
 .sheet-in {
   display: grid;
   gap: 2rem;
@@ -672,8 +677,9 @@
     scale 0.16s var(--ease-out);
 }
 
-.desk-button:active {
-  scale: 0.98;
+.desk-button:active,
+.marks-stepper button:active {
+  scale: 0.96;
 }
 
 /* ---------- Intervalo: a rede da escola ---------- */
@@ -933,9 +939,12 @@
   display: grid;
   place-items: center;
   height: 2.75rem;
+  border-radius: 0.5rem;
   color: var(--sc-ink-primary);
   cursor: pointer;
-  touch-action: manipulation;
+  transition:
+    background-color 0.2s,
+    scale 0.16s var(--ease-out);
 }
 
 .marks-stepper button:disabled {
@@ -1016,6 +1025,23 @@
   .network-main {
     width: 6.5rem;
     padding: 0.625rem;
+  }
+
+  /* A partir daqui cabe a pessoa ao lado dos papéis, e não atrás. */
+  [data-period="secretaria"] .person,
+  [data-period="sala"] .person {
+    --person-x: 76cqw;
+  }
+
+  .record,
+  .marks {
+    max-width: 28rem;
+  }
+
+  .panel-stage {
+    left: 50%;
+    width: 33rem;
+    translate: -50% 0;
   }
 }
 
@@ -1101,6 +1127,7 @@
     bottom: 5cqh;
     left: 0;
     width: 62cqw;
+    max-width: none;
   }
 
   [data-period="tesouraria"] .person {
@@ -1148,6 +1175,7 @@
     bottom: 5cqh;
     left: 0;
     width: 70cqw;
+    max-width: none;
   }
 
   [data-period="direccao"] .person {
@@ -1160,6 +1188,7 @@
     bottom: 5cqh;
     left: 7cqw;
     width: 86cqw;
+    translate: none;
   }
 
   .sheet[data-period="intervalo"] .sheet-stage {
@@ -1224,14 +1253,25 @@
   }
 }
 
+@media (hover: hover) {
+  .desk-button:hover {
+    background: #35333b;
+  }
+
+  .marks-stepper button:enabled:hover {
+    background: var(--sc-brand-soft);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* A campainha: o relógio toca a cada mudança de tempo. */
   .clock {
     animation: clock-ring 0.7s ease-out;
   }
 
-  .network-data {
-    animation: network-data 1.8s linear infinite;
+  /* Cinco segundos no máximo: depois, os pontos já dizem o mesmo parados. */
+  .network[data-seen="true"] .network-data {
+    animation: network-data 1.6s linear 3;
   }
 }
 

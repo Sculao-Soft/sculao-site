@@ -1,5 +1,5 @@
 import type { CSSProperties, KeyboardEvent } from "react";
-import { LAST_TIER, pricing, thousands } from "@/config/pricing";
+import { kwanzas, LAST_TIER, pricing, thousands } from "@/config/pricing";
 
 /** Onde a régua começa, onde muda de preço e onde acaba. */
 const STOPS = [50, ...pricing.tiers.map(({ upTo }) => upTo), 3_000];
@@ -71,7 +71,7 @@ export function StudentsRuler({
         {pricing.tiers.map(({ upTo, monthly }, index) => (
           <div key={upTo} data-current={index === tier}>
             <dt>até {thousands(upTo)}</dt>
-            <dd>{thousands(monthly)} Kz</dd>
+            <dd>{kwanzas(monthly)}</dd>
           </div>
         ))}
         <div data-current={tier < 0}>

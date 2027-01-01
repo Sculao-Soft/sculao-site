@@ -17,7 +17,7 @@ const COPIES = [
 /** O lápis preenche a ficha e o nome segue sozinho para os outros papéis. */
 export function StudentRecord() {
   const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.7 });
+  const seen = useInView(ref, { once: true, amount: 0.6 });
   return (
     <div ref={ref} className="record" data-seen={seen}>
       <div className="record-sheet">

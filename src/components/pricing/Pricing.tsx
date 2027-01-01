@@ -1,14 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, useInView } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import treasurer from "@/assets/images/dia/tesoureiro-admirado.webp";
 import { RiseTitle } from "@/components/motion/RiseTitle";
 import { Icon } from "@/components/ui/Icon";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { Person } from "@/components/ui/Person";
-import { monthlyPrice, pricing, thousands } from "@/config/pricing";
+import { kwanzas, monthlyPrice, pricing, thousands } from "@/config/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { FeeBooklet } from "./FeeBooklet";
 import { positionOf, studentsAt, StudentsRuler } from "./StudentsRuler";
@@ -33,8 +33,6 @@ export function Pricing() {
   const [typed, setTyped] = useState("420");
   const [position, setPosition] = useState(() => positionOf(420));
   const [yearly, setYearly] = useState(false);
-  const bookletRef = useRef<HTMLDivElement>(null);
-  const seen = useInView(bookletRef, { once: true, amount: 0.7 });
 
   const monthly = monthlyPrice(students);
   const total = monthly && monthly * (yearly ? pricing.monthsPaidYearly : 1);
@@ -66,6 +64,7 @@ export function Pricing() {
           <label htmlFor="alunos">A minha escola tem</label>{" "}
           <input
             id="alunos"
+            name="alunos"
             inputMode="numeric"
             autoComplete="off"
             value={typed}
@@ -91,14 +90,14 @@ export function Pricing() {
                 exit={{ y: "-60%", opacity: 0 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               >
-                {total ? `${thousands(total)} Kz` : "Falamos"}
+                {total ? kwanzas(total) : "Falamos"}
               </m.span>
             </AnimatePresence>
             {total && <span>{yearly ? "por ano" : "por mês"}</span>}
           </p>
           <p>
             {perStudent
-              ? `São cerca de ${thousands(Math.max(1, perStudent))} Kz por aluno, por mês.`
+              ? `São cerca de ${kwanzas(Math.max(1, perStudent))} por aluno, por mês.`
               : "Para uma escola deste tamanho, fazemos-lhe uma proposta."}
           </p>
         </div>
@@ -130,13 +129,13 @@ export function Pricing() {
         </LinkButton>
       </div>
 
-      <div ref={bookletRef} className="pricing-stage">
+      <div className="pricing-stage">
         <Person
           photo={treasurer}
           alt="O tesoureiro, espantado com o preço, de mão no peito."
           answer="Só isto?"
         />
-        <FeeBooklet students={students} monthly={monthly} yearly={yearly} seen={seen} />
+        <FeeBooklet students={students} monthly={monthly} yearly={yearly} />
       </div>
 
       <div className="pricing-included">

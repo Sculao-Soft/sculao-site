@@ -195,6 +195,12 @@
     color 0.2s;
 }
 
+@media (hover: hover) {
+  .pricing-period label:hover {
+    background: #2a2931;
+  }
+}
+
 .pricing-period label:has(:checked) {
   background: #fff;
   box-shadow: inset 0 0 0 2px #fff;

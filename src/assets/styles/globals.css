@@ -87,6 +87,15 @@
   html {
     background-color: var(--sc-bg-canvas);
     color: var(--sc-ink-body);
+    -webkit-tap-highlight-color: rgb(255 148 24 / 0.25);
+  }
+
+  /* Dois toques seguidos no mesmo botão não aumentam a página. */
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -111,6 +120,11 @@
   :focus-visible {
     outline: 2px solid var(--sc-ink-primary);
     outline-offset: 3px;
+  }
+
+  /* Recebe o foco de «Saltar para o conteúdo», mas não é um botão. */
+  main:focus-visible {
+    outline: none;
   }
 
   ::selection {

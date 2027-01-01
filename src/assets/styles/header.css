@@ -157,3 +157,23 @@
     display: inline-flex;
   }
 }
+
+/* ---------- Saltar o menu ---------- */
+
+/* Só aparece a quem chega com o teclado. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--sc-ink-primary);
+  color: #fff;
+  font-weight: 500;
+  translate: 0 -5rem;
+}
+
+.skip-link:focus-visible {
+  translate: none;
+}

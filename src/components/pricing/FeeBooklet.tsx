@@ -1,4 +1,5 @@
-import { AnimatePresence } from "motion/react";
+import { useRef } from "react";
+import { AnimatePresence, useInView } from "motion/react";
 import * as m from "motion/react-m";
 import { pricing, thousands } from "@/config/pricing";
 
@@ -22,15 +23,16 @@ interface FeeBookletProps {
   /** A mensalidade, ou `null` quando é por proposta. */
   monthly: number | null;
   yearly: boolean;
-  /** Os carimbos só caem quando a caderneta está à vista. */
-  seen: boolean;
 }
 
 /** A caderneta de propinas da escola: um carimbo por mês pago. */
-export function FeeBooklet({ students, monthly, yearly, seen }: FeeBookletProps) {
+export function FeeBooklet({ students, monthly, yearly }: FeeBookletProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  /** Os carimbos só caem quando a caderneta está à vista. */
+  const seen = useInView(ref, { once: true, amount: 0.5 });
   const stamped = yearly ? MONTHS.length : 1;
   return (
-    <div className="booklet">
+    <div ref={ref} className="booklet">
       <div className="booklet-owner">
         <p className="booklet-title">Caderneta de propinas</p>
         <dl>

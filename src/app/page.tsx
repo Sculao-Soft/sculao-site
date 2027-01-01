@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader tone="hero" />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <EverydayQuestions />
         <SchoolDay />

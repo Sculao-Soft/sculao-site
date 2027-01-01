@@ -8,7 +8,11 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="flex flex-1 flex-col justify-center px-(--page-gutter) py-16">
+      <main
+        id="conteudo"
+        tabIndex={-1}
+        className="flex flex-1 flex-col justify-center px-(--page-gutter) py-16"
+      >
         <h1 className="text-[clamp(2rem,6vw,3.25rem)] leading-tight">
           Esta página faltou à chamada.
         </h1>

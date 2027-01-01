@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useInView } from "motion/react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { AgtMark } from "@/components/ui/AgtMark";
 import { PERIODS, type Period } from "./periods";
@@ -46,9 +47,11 @@ const at = ({ x, y }: { x: number; y: number }) => ({ left: `${x}%`, top: `${y}%
 
 /** O visitante desliga a internet e vê o que pára: só a ligação à AGT. */
 export function SchoolNetwork() {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { amount: 0.5 });
   const [online, setOnline] = useState(true);
   return (
-    <div className="network" data-online={online}>
+    <div ref={ref} className="network" data-online={online} data-seen={seen}>
       <div className="network-top">
         <p role="status">
           {online
@@ -67,7 +70,8 @@ export function SchoolNetwork() {
       </div>
 
       <div className="network-map" aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        {/* Montar de novo faz os dados voltarem a andar quando a ligação muda. */}
+        <svg key={String(online)} viewBox="0 0 100 100" preserveAspectRatio="none">
           {ROOMS.map(({ name, x, y }) => (
             <g key={name}>
               <path d={`M${MAIN.x} ${MAIN.y}L${x} ${y}`} />

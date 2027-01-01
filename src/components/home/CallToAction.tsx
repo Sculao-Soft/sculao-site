@@ -11,7 +11,7 @@ import { SchoolRecord } from "./SchoolRecord";
 
 const STEPS = [
   "Respondemos e marcamos a hora consigo.",
-  "Em 30 minutos, vê o Sculão a funcionar com alunos inventados.",
+  "Em 30 minutos, vê o Sculão a funcionar numa escola de exemplo.",
   "Se gostar, instalamos num computador da escola.",
 ] as const;
 

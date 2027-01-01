@@ -25,3 +25,6 @@ export function monthlyPrice(students: number): number | null {
 /** «10.000», como nos ecrãs e nos talões da aplicação. */
 export const thousands = (value: number) =>
   String(Math.round(value)).replace(/\B(?=(\d{3})+$)/g, ".");
+
+/** O espaço não parte: o valor e a moeda ficam sempre na mesma linha. */
+export const kwanzas = (value: number) => `${thousands(value)}\u00a0Kz`;
