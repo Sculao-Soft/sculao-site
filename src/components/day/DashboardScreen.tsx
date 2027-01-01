@@ -1,8 +1,8 @@
 import * as m from "motion/react-m";
-import columns from "@/assets/images/hero/painel-colunas.json";
-import narrow from "@/assets/images/hero/painel-estreito.webp";
-import wide from "@/assets/images/hero/painel-largo.webp";
-import { PencilShape } from "./Pencil";
+import columns from "@/assets/images/dia/painel-colunas.json";
+import narrow from "@/assets/images/dia/painel-estreito.webp";
+import wide from "@/assets/images/dia/painel-largo.webp";
+import { PencilShape } from "@/components/brand/Pencil";
 
 /** Segundos depois de o computador aparecer (ver `DirectionPanel`). */
 const GROW_AT = 0.5;
@@ -21,7 +21,10 @@ function ringPoints({ cx, cy, rx, ry }: Ring) {
   return Array.from({ length: 33 }, (_, index) => {
     const turn = -2.3 + (index / 32) * 7;
     const drift = 1 + (index / 32) * 0.1;
-    return [cx + Math.cos(turn) * rx * drift, cy + Math.sin(turn) * ry * drift];
+    // Duas casas chegam, e assim o servidor e o navegador escrevem o mesmo valor.
+    return [cx + Math.cos(turn) * rx * drift, cy + Math.sin(turn) * ry * drift].map(
+      (value) => Math.round(value * 100) / 100
+    );
   });
 }
 

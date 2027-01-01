@@ -3,7 +3,8 @@
 @import "./header.css";
 @import "./hero.css";
 @import "./laptop.css";
-@import "./roll.css";
+@import "./asks.css";
+@import "./day.css";
 @import "./sections.css";
 
 /* ==========================================================================
@@ -77,6 +78,8 @@
   --color-mosaic-snow: var(--sc-mosaic-snow);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* O que as pessoas escrevem à mão; o que o sistema escreve é sempre Inter. */
+  --font-written: var(--font-playwrite), ui-rounded, cursive;
 }
 
 @layer base {

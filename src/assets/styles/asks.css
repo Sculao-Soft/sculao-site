@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Todos os dias, as mesmas perguntas: os recados espalhados pela papelada.
+   No fim da descida, cada um está por cima do separador que lhe responde.
+   ========================================================================== */
+
+.asks {
+  position: relative;
+  display: grid;
+  overflow-x: clip;
+  padding: clamp(3.5rem, 8vw, 6rem) var(--page-gutter) 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--paper-line) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--paper-line) 1.5px, transparent 1.5px);
+  background-size: 34px 34px;
+}
+
+.asks-person {
+  width: min(100%, 30rem);
+  height: auto;
+  margin: 2.5rem auto 0;
+}
+
+/*
+ * A frente da secretária, com os recados colados. `--order` vai de 0, tudo
+ * espalhado, a 1, tudo no lugar: escreve-o `EverydayQuestions.tsx`.
+ */
+.asks-notes {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding: 1.25rem var(--page-gutter) 1.75rem;
+  border-top: 0.75rem solid #efdcbb;
+  background: #dcbd8f;
+}
+
+/*
+ * Arrumam-se uns atrás dos outros, pela ordem do dia. Primeiro caem na
+ * secretária e só depois deslizam: assim não passam pela cara nem pelo texto.
+ */
+.asks-notes li {
+  --mess: calc(1 - clamp(0, (var(--order, 1) - var(--i) * 0.07) / 0.72, 1));
+  translate: calc(var(--from-x) * var(--mess) * (2 - var(--mess)))
+    calc(var(--from-y) * var(--mess) * var(--mess));
+  rotate: calc(var(--turn) * var(--mess));
+}
+
+.asks-notes [data-period="secretaria"] {
+  --from-x: -4vw;
+  --from-y: -4.5rem;
+  --turn: -7deg;
+}
+.asks-notes [data-period="tesouraria"] {
+  --from-x: 30vw;
+  --from-y: -4.25rem;
+  --turn: 6deg;
+}
+.asks-notes [data-period="intervalo"] {
+  --from-x: 5vw;
+  --from-y: -2.25rem;
+  --turn: -4deg;
+}
+.asks-notes [data-period="sala"] {
+  --from-x: 9vw;
+  --from-y: -1.25rem;
+  --turn: 7deg;
+}
+.asks-notes [data-period="direccao"] {
+  --from-x: -6vw;
+  --from-y: 0.5rem;
+  --turn: -8deg;
+}
+
+.asks .note {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  min-height: 3.5rem;
+  rotate: none;
+  transition: translate 0.25s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .asks .note:hover {
+    translate: 0 -0.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .asks {
+    --gap: clamp(2rem, 4vw, 4rem);
+    --content: calc(100vw - 2 * var(--page-gutter));
+    --photo-column: calc((var(--content) - var(--gap)) * 7 / 12);
+    --photo: min(var(--photo-column), 92svh);
+
+    grid-template: 1fr auto / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gap);
+    min-height: min(100svh, 62rem);
+  }
+
+  .asks-copy {
+    align-self: center;
+    padding-bottom: 3rem;
+  }
+
+  .asks-person {
+    align-self: end;
+    width: var(--photo);
+    margin: 0 auto;
+  }
+
+  /* As mesmas colunas dos separadores, logo por baixo. */
+  .asks-notes {
+    grid-column: 1 / -1;
+    grid-template-columns: var(--bar-columns);
+    gap: 0;
+    padding-block: 1rem 1.5rem;
+  }
+
+  /* `--at-x` e `--at-y` são o canto do recado, em partes da fotografia. */
+  .asks-notes li[data-period] {
+    --from-x: calc(
+      var(--content) - (var(--photo-column) + var(--photo)) / 2 + var(--at-x) *
+        var(--photo) - var(--i) * (var(--content) - 10rem) / 5
+    );
+    --from-y: calc((var(--at-y) - 1) * var(--photo) * 0.69 - 1.75rem);
+    padding-right: 0.5rem;
+  }
+
+  .asks-notes [data-period="secretaria"] {
+    --at-x: -0.07;
+    --at-y: 0.14;
+    --turn: -9deg;
+  }
+  .asks-notes [data-period="tesouraria"] {
+    --at-x: 0.66;
+    --at-y: -0.04;
+    --turn: 7deg;
+  }
+  .asks-notes [data-period="intervalo"] {
+    --at-x: 0.1;
+    --at-y: -0.22;
+    --turn: -5deg;
+  }
+  .asks-notes [data-period="sala"] {
+    --at-x: 0.76;
+    --at-y: 0.4;
+    --turn: 9deg;
+  }
+  .asks-notes [data-period="direccao"] {
+    --at-x: 0.02;
+    --at-y: 0.6;
+    --turn: -7deg;
+  }
+
+  .asks .note {
+    align-items: flex-start;
+    height: 7.5rem;
+    padding: 0.75rem 1.25rem 1rem 1.125rem;
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asks-notes {
+    --order: 1 !important;
+  }
+}

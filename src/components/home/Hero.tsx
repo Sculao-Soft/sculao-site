@@ -36,7 +36,7 @@ export function Hero() {
             <Icon name="whatsapp" />
             Pedir demonstração
           </LinkButton>
-          <LinkButton variant="outline" href="#funcionalidades">
+          <LinkButton variant="outline" href="#todos-os-dias">
             <span className="max-lg:sr-only">Ver o que faz</span>
             <Icon name="arrowDown" />
           </LinkButton>

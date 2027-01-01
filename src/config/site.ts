@@ -26,7 +26,6 @@ export const site = {
   nav: [
     { id: "funcionalidades", label: "Funcionalidades" },
     { id: "factura-electronica", label: "Factura electrónica" },
-    { id: "como-funciona", label: "Como funciona" },
     { id: "perguntas", label: "Perguntas" },
   ],
   /**

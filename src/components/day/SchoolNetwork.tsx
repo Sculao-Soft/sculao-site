@@ -3,19 +3,44 @@
 import { useState } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { AgtMark } from "@/components/ui/AgtMark";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { PERIODS, type Period } from "./periods";
 
 /** O computador principal, em percentagem do desenho. */
 const MAIN = { x: 42, y: 50 } as const;
 const AGT = { x: 86, y: 15 } as const;
 
-/** Os quatro pontos do símbolo, aqui os computadores da escola. */
-const ROOMS: readonly { name: string; icon: IconName; x: number; y: number }[] = [
-  { name: "Direcção", icon: "accounts", x: MAIN.x, y: 15 },
-  { name: "Secretaria", icon: "students", x: 13, y: MAIN.y },
-  { name: "Tesouraria", icon: "wallet", x: 71, y: MAIN.y },
-  { name: "Professores", icon: "teacher", x: MAIN.x, y: 85 },
+/** Os quatro pontos do símbolo, aqui os computadores de quem responde no dia. */
+const ROOMS: readonly { name: string; who: Period["key"]; x: number; y: number }[] = [
+  { name: "Direcção", who: "direccao", x: MAIN.x, y: 15 },
+  { name: "Secretaria", who: "secretaria", x: 13, y: MAIN.y },
+  { name: "Tesouraria", who: "tesouraria", x: 71, y: MAIN.y },
+  { name: "Professores", who: "sala", x: MAIN.x, y: 85 },
 ];
+
+/** A cara, recortada da mesma fotografia da folha: não pesa mais nada. */
+function Portrait({ who }: { who: Period["key"] }) {
+  const person = PERIODS.find(({ key }) => key === who)?.person;
+  if (!person) return null;
+  const { photo, face } = person;
+  const scale = 100 / face.side;
+  return (
+    <span className="network-photo" data-period={who}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={photo.src}
+        width={photo.width}
+        height={photo.height}
+        alt=""
+        loading="lazy"
+        style={{
+          width: `${photo.width * scale}%`,
+          left: `${(face.side / 2 - face.x) * scale}%`,
+          top: `${(face.side / 2 - face.y) * scale}%`,
+        }}
+      />
+    </span>
+  );
+}
 
 const at = ({ x, y }: { x: number; y: number }) => ({ left: `${x}%`, top: `${y}%` });
 
@@ -57,11 +82,9 @@ export function SchoolNetwork() {
             />
           </g>
         </svg>
-        {ROOMS.map(({ name, icon, ...place }) => (
+        {ROOMS.map(({ name, who, ...place }) => (
           <p key={name} className="network-node" style={at(place)}>
-            <span>
-              <Icon name={icon} size={24} />
-            </span>
+            <Portrait who={who} />
             {name}
           </p>
         ))}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { StructuredData } from "@/components/seo/StructuredData";
@@ -10,6 +11,14 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+/** A letra da escola primária, para o que é escrito à mão. */
+const playwrite = localFont({
+  src: "../assets/fonts/playwrite-pt.woff2",
+  variable: "--font-playwrite",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -39,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={site.lang}
-      className={`${inter.variable} antialiased`}
+      className={`${inter.variable} ${playwrite.variable} antialiased`}
       data-scroll-behavior="smooth"
     >
       <body className="relative flex min-h-dvh flex-col font-sans">
@@ -47,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>
             {
-              "[data-reveal]{opacity:1!important;transform:none!important}.cta-ball{visibility:visible!important}"
+              "[data-reveal]{opacity:1!important;transform:none!important}.cta-ball{visibility:visible!important}.asks-notes{--order:1!important}"
             }
           </style>
         </noscript>
