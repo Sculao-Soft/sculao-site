@@ -261,6 +261,20 @@
   stroke-dasharray: 1 2;
 }
 
+/* ---------- Os dois recados que descem ---------- */
+
+/* Só marcam o canto: os recados são da secção seguinte (`asks.css`). */
+.hero-pin {
+  position: absolute;
+  bottom: calc(var(--strip) + 17.5rem);
+  left: 1rem;
+}
+
+.hero-pin + .hero-pin {
+  bottom: calc(var(--strip) + 12.5rem);
+  left: calc(100% - 17.5rem);
+}
+
 /* ---------- As três certezas ---------- */
 
 .hero-facts {
@@ -359,9 +373,31 @@
   }
 }
 
+@media (min-width: 48rem) {
+  .hero-pin {
+    bottom: calc(var(--strip) + 2.75rem);
+    left: 26%;
+  }
+
+  .hero-pin + .hero-pin {
+    bottom: calc(var(--strip) + 1.5rem);
+    left: 63%;
+  }
+}
+
 @media (min-width: 64rem) {
   .hero {
     --sheet: 3.5rem;
+  }
+
+  .hero-pin {
+    bottom: calc(var(--strip) + 9rem);
+    left: 47%;
+  }
+
+  .hero-pin + .hero-pin {
+    bottom: calc(var(--strip) + 7rem);
+    left: 80%;
   }
 }
 
@@ -369,6 +405,10 @@
 @media (min-width: 80rem) {
   .hero {
     --sheet: calc(var(--page-gutter) + 14rem);
+  }
+
+  .hero-pin:not(.hero-pin + .hero-pin) {
+    left: 40%;
   }
 
   .hero-doodles {
@@ -380,6 +420,10 @@
 @media (min-width: 105rem) {
   .hero {
     --sheet: calc(var(--page-gutter) - 1.5rem);
+  }
+
+  .hero-pin:not(.hero-pin + .hero-pin) {
+    left: 42.5%;
   }
 }
 

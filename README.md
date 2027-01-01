@@ -36,7 +36,7 @@ src/
   components/home/     as outras secções da página inicial
   components/layout/   cabeçalho e rodapé
   components/motion/   a entrada dos títulos
-  components/pricing/  os preços: a régua e a caderneta
+  components/pricing/  os preços: o cartão e a linha dos alunos
   components/seo/      dados para os motores de pesquisa
   components/ui/       ícones, botões e pessoas
   config/pricing.ts    os preços
@@ -66,6 +66,7 @@ src/
 | `CallToAction` | O que acontece a seguir, e a ficha da escola |
 
 - **O menu** vem de `site.nav`: cada `id` é o de uma secção. O cabeçalho não tem fundo: `tone="hero"` põe-no por cima do laranja.
+- **Dois recados** começam colados no hero e descem com a página até à secretária. Onde começam está em `.hero-pin` (`hero.css`); a descida, em `usePinnedNotes`.
 - **As folhas do dia** prendem ao alto do ecrã e a seguinte tapa-as, só a partir de 64rem de largura e 42rem de altura. O relógio lê a posição da página em `useSchoolClock`.
 - **As pessoas** são inventadas, geradas por IA. Cada secção diz onde ficam, nas variáveis de `.person` (`day.css`). O corte de baixo tem de ficar sempre atrás de alguma coisa.
 - **Preços:** mudam só em `config/pricing.ts`. A secção, as perguntas e os dados para os motores de pesquisa lêem-nos daí.

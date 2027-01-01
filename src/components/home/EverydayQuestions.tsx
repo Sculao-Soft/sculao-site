@@ -6,14 +6,17 @@ import * as m from "motion/react-m";
 import papers from "@/assets/images/dia/secretaria-papelada.webp";
 import { PERIODS } from "@/components/day/periods";
 import { RiseTitle } from "@/components/motion/RiseTitle";
+import { usePinnedNotes } from "./usePinnedNotes";
 
 /**
  * As perguntas de todos os dias, espalhadas pela papelada. Ao descer, arrumam-se
  * por cima dos separadores que lhes respondem; onde cada uma começa está em
- * `asks.css`.
+ * `asks.css`. Duas vêm do hero (`usePinnedNotes`).
  */
 export function EverydayQuestions() {
   const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const fall = usePinnedNotes(listRef);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["end end", "end 0.6"],
@@ -38,7 +41,11 @@ export function EverydayQuestions() {
         alt="Secretária da escola com as mãos na cabeça, entre duas torres de pastas e papéis."
         loading="lazy"
       />
-      <m.ol className="asks-notes" style={{ "--order": order } as MotionStyle}>
+      <m.ol
+        ref={listRef}
+        className="asks-notes"
+        style={{ "--order": order, "--fall": fall } as MotionStyle}
+      >
         {PERIODS.map(({ key, id, question }, index) => (
           <li key={key} data-period={key} style={{ "--i": index } as CSSProperties}>
             <a href={`#${id}`} className="note">

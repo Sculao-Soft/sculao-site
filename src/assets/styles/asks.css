@@ -5,6 +5,8 @@
 
 .asks {
   position: relative;
+  /* Por cima do hero, onde dois recados começam. */
+  z-index: 2;
   display: grid;
   overflow-x: clip;
   padding: clamp(3.5rem, 8vw, 6rem) var(--page-gutter) 0;
@@ -41,9 +43,20 @@
  */
 .asks-notes li {
   --mess: calc(1 - clamp(0, (var(--order, 1) - var(--i) * 0.07) / 0.72, 1));
-  translate: calc(var(--from-x) * var(--mess) * (2 - var(--mess)))
-    calc(var(--from-y) * var(--mess) * var(--mess));
+  --x: calc(var(--from-x) * var(--mess) * (2 - var(--mess)));
+  --y: calc(var(--from-y) * var(--mess) * var(--mess));
+  translate: var(--x) var(--y);
   rotate: calc(var(--turn) * var(--mess));
+}
+
+/* Os dois que vêm do hero: `--fall` vai de 0, lá em cima, a 1, na papelada. */
+.asks-notes li[data-pinned] {
+  z-index: 1;
+  translate: calc(var(--pin-x) * (1 - var(--fall)) + var(--x) * var(--fall))
+    calc(var(--pin-y) * (1 - var(--fall)) + var(--y) * var(--fall));
+  rotate: calc(
+    var(--turn) * var(--mess) - var(--turn) * 2.4 * var(--fall) * (1 - var(--fall))
+  );
 }
 
 .asks-notes [data-period="secretaria"] {
@@ -80,6 +93,13 @@
   min-height: 3.5rem;
   rotate: none;
   transition: translate 0.25s var(--ease-out);
+}
+
+/* No hero são curtos; alargam ao chegar à secretária. */
+@media (max-width: 63.99rem) {
+  .asks-notes [data-pinned] .note {
+    width: calc(17rem + (100% - 17rem) * var(--fall));
+  }
 }
 
 @media (hover: hover) {
@@ -160,6 +180,20 @@
     height: 7.5rem;
     padding: 0.75rem 1.25rem 1rem 1.125rem;
     font-size: clamp(1rem, 1.35vw, 1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Colam-se no hero depois de o aluno responder. */
+  .asks-notes [data-pinned] .note {
+    animation: note-stick 0.5s 1.5s var(--spring) backwards;
+  }
+}
+
+@keyframes note-stick {
+  from {
+    scale: 1.5;
+    opacity: 0;
   }
 }
 

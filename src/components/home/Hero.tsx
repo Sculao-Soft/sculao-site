@@ -64,6 +64,10 @@ export function Hero() {
         <NotebookDoodles />
       </div>
 
+      {/* De onde descem dois dos recados da secção seguinte (`usePinnedNotes`). */}
+      <span className="hero-pin" data-pin="intervalo" />
+      <span className="hero-pin" data-pin="tesouraria" />
+
       <ul className="hero-facts">
         {FACTS.map((fact, index) => (
           <li key={index} style={{ "--i": index } as CSSProperties}>
