@@ -1,7 +1,7 @@
-import { Reveal } from "@/components/motion/Reveal";
 import { RiseTitle } from "@/components/motion/RiseTitle";
 import { Icon } from "@/components/ui/Icon";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { LAST_TIER, pricing, thousands } from "@/config/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const QUESTIONS = [
@@ -21,6 +21,10 @@ const QUESTIONS = [
       "Desde 1 de Janeiro de 2027, é obrigatória para quem está nos regimes geral e simplificado do IVA. No regime de exclusão é opcional. Não cobrar IVA nas propinas não quer dizer que a escola esteja no regime de exclusão: confirme com o contabilista.",
   },
   {
+    question: "Quanto custa?",
+    answer: `De ${thousands(pricing.tiers[0].monthly)} a ${thousands(LAST_TIER.monthly)} Kz por mês, conforme o número de alunos, com tudo incluído. A instalação, a formação e a passagem dos dados antigos são à parte e combinam-se antes de começar.`,
+  },
+  {
     question: "Já uso outro sistema. Tenho de começar do zero?",
     answer:
       "Fale connosco antes de decidir. Vemos consigo o que o seu sistema actual guarda e dizemos o que é possível trazer.",
@@ -29,6 +33,11 @@ const QUESTIONS = [
     question: "Que computador é preciso?",
     answer:
       "Um computador com Windows 10 ou 11, de 64 bits, para guardar o sistema. Nos outros basta um navegador e a rede da escola.",
+  },
+  {
+    question: "E se esse computador avariar?",
+    answer:
+      "Todos os dias, à hora que a escola escolher, o Sculão faz uma cópia de segurança e pode guardar outra num segundo sítio, como um disco externo. Com ela, a escola continua noutro computador.",
   },
   {
     question: "Quem vê os dados dos alunos?",
@@ -40,11 +49,6 @@ const QUESTIONS = [
     answer:
       "Ainda não. Hoje o Sculão é para quem trabalha na escola. O encarregado recebe os documentos impressos ou em PDF.",
   },
-  {
-    question: "Quanto custa?",
-    answer:
-      "Diga-nos quantos alunos tem e do que precisa, e enviamos-lhe uma proposta pelo WhatsApp.",
-  },
 ] as const;
 
 const askUrl = whatsappUrl("Olá, Sculão. Tenho uma dúvida: ");
@@ -54,26 +58,25 @@ export function Questions() {
   return (
     <section id="perguntas" className="section questions">
       <div className="questions-intro">
+        <p className="note">Tenho uma dúvida.</p>
         <RiseTitle text="Pergunte antes de decidir." />
-        <Reveal className="section-lead" delay={0.15}>
-          <p>Se a sua dúvida não estiver aqui, mande mensagem. Responde uma pessoa.</p>
-          <LinkButton href={askUrl} variant="outline" className="mt-6">
-            <Icon name="whatsapp" />
-            Fazer uma pergunta
-          </LinkButton>
-        </Reveal>
+        <p className="section-lead">
+          Se a sua não estiver aqui, mande mensagem. Responde uma pessoa.
+        </p>
+        <LinkButton href={askUrl} variant="outline" className="mt-6">
+          <Icon name="whatsapp" />
+          Fazer uma pergunta
+        </LinkButton>
       </div>
       <div>
-        {QUESTIONS.map(({ question, answer }, index) => (
-          <Reveal key={question} delay={Math.min(index, 4) * 0.06}>
-            <details className="question">
-              <summary>
-                {question}
-                <Icon name="plus" size={22} strokeWidth={2} />
-              </summary>
-              <p>{answer}</p>
-            </details>
-          </Reveal>
+        {QUESTIONS.map(({ question, answer }) => (
+          <details key={question} className="question">
+            <summary>
+              {question}
+              <Icon name="plus" size={22} strokeWidth={2} />
+            </summary>
+            <p>{answer}</p>
+          </details>
         ))}
       </div>
     </section>

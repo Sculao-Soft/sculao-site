@@ -427,8 +427,7 @@
   }
 
   .pricing-stage {
-    height: auto;
-    min-height: 42rem;
+    height: 50rem;
     margin: 0;
   }
 
